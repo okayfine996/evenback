@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Evenback：Mac 坐姿提醒</title>
 <meta name="description" content="Evenback 是 Mac 選單列裡的坐姿提醒。先用端正的姿勢校準一次，坐歪後螢幕會變模糊，坐回去就恢復。 影像只留在你的 Mac 上。">
-<meta name="theme-color" content="#0a2fb5">
+<meta name="theme-color" content="#bccde4">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Evenback：Mac 坐姿提醒">
 <meta property="og:description" content="Evenback 是 Mac 選單列裡的坐姿提醒。先用端正的姿勢校準一次，坐歪後螢幕會變模糊，坐回去就恢復。 影像只留在你的 Mac 上。">
@@ -33,12 +33,10 @@
 <link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="preload" href="assets/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="assets/scene.js">
-<script type="application/json" id="screen-copy">["星期四要做的事","稿子差不多了，送出之前還剩三件事：","","開頭再短一點，現在太久才說到重點。","第二部分的數字，和新報告再核對一遍。","問問小滿，照片能不能用了。","","如果中午前都能弄完，下午就一起讀一遍，五點前送出。"]</script>
+<script>document.documentElement.classList.add('js')</script>
 <script type="module" src="assets/site.js"></script>
 </head>
 <body>
-<div class="stage" aria-hidden="true"><canvas id="scene"></canvas><canvas id="lines"></canvas></div>
 <nav class="nav">
   <a class="mark" href="zh-Hant.html"><img src="img/icon.png" alt="" width="34" height="34">Evenback</a>
   <a class="opt" href="#how">運作方式</a>
@@ -48,37 +46,46 @@
   <details class="langs"><summary aria-label="語言: 繁體中文">繁體中文</summary><ul><li><a href="de.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="index.html" lang="en" hreflang="en">English</a></li><li><a href="es.html" lang="es" hreflang="es">Español</a></li><li><a href="fr.html" lang="fr" hreflang="fr">Français</a></li><li><a href="id.html" lang="id" hreflang="id">Indonesia</a></li><li><a href="it.html" lang="it" hreflang="it">Italiano</a></li><li><a href="nl.html" lang="nl" hreflang="nl">Nederlands</a></li><li><a href="pl.html" lang="pl" hreflang="pl">Polski</a></li><li><a href="pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="vi.html" lang="vi" hreflang="vi">Tiếng Việt</a></li><li><a href="tr.html" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="ru.html" lang="ru" hreflang="ru">Русский</a></li><li><a href="ko.html" lang="ko" hreflang="ko">한국어</a></li><li><a href="ja.html" lang="ja" hreflang="ja">日本語</a></li><li><a href="zh.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="zh-Hant.html" lang="zh-Hant" hreflang="zh-Hant" aria-current="true">繁體中文</a></li></ul></details>
 </nav>
 <main>
-  <section class="hero" data-stop="hero">
-    <h1 class="softens">坐歪了<wbr>螢幕會變模糊</h1>
-    <p class="lede softens">Evenback 是 Mac 選單列裡的坐姿提醒。先用端正的姿勢校準一次，坐歪後螢幕會變模糊，坐回去就恢復。</p>
-    <div class="acts"><span class="btn btn-solid">即將登上 Mac App Store</span><button class="btn btn-hold" type="button" data-hold data-release="放開坐正"><span>按住看彎腰效果</span></button></div>
+  <section class="hero">
+    <div class="scene" data-seq="hero" data-frames="24" aria-hidden="true"><img src="img/studio/hero-00.webp" width="1920" height="1200" alt="" fetchpriority="high" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+    <div class="copy">
+      <h1 class="softens">坐歪了<wbr>螢幕會變模糊</h1>
+      <p class="lede softens">Evenback 是 Mac 選單列裡的坐姿提醒。先用端正的姿勢校準一次，坐歪後螢幕會變模糊，坐回去就恢復。</p>
+      <div class="acts"><span class="btn btn-solid">即將登上 Mac App Store</span><button class="btn btn-hold" type="button" data-hold data-release="放開坐正"><span>按住看彎腰效果</span></button></div>
+    </div>
   </section>
 
-  <section class="chapter from-right" id="how" data-stop="sharp soft clear" aria-label="螢幕怎麼變模糊">
-    <div class="pin"><div class="steps">
-      <div data-step class="is-on"><h3>小動作不會觸發</h3><p>在椅子上挪一挪，或轉頭看看別處，螢幕都不會變。</p></div>
-      <div data-step><h3>往前傾會變模糊</h3><p>剛開始只有一點點，傾得越多越模糊。</p></div>
-      <div data-step><h3>坐回去就恢復</h3><p>沒有視窗要關。不喜歡模糊效果的話，可以在設定裡改成只傳送通知。</p></div>
-    </div></div>
-  </section>
-
-  <section class="learn" data-stop="learn">
+  <section class="how" id="how" aria-label="螢幕怎麼變模糊">
     <div class="pin">
-      <div><h2>校準姿勢</h2><p class="lede">用舒服的姿勢坐好，保持 3 秒，再看一看螢幕四角，這就是你的基準。每部顯示器都可以單獨校準。</p></div>
+      <div class="scene" data-seq="how" data-frames="24" aria-hidden="true"><img src="img/studio/how-00.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+      <div class="steps">
+        <div data-step class="is-on"><h2>小動作不會觸發</h2><p class="lede">在椅子上挪一挪，或轉頭看看別處，螢幕都不會變。</p></div>
+        <div data-step><h2>往前傾會變模糊</h2><p class="lede">剛開始只有一點點，傾得越多越模糊。</p></div>
+        <div data-step><h2>坐回去就恢復</h2><p class="lede">沒有視窗要關。不喜歡模糊效果的話，可以在設定裡改成只傳送通知。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="look">
+    <div class="pin">
+      <div class="scene" data-seq="look" data-frames="33" aria-hidden="true"><img src="img/studio/look-00.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+      <div class="copy"><h2>校準姿勢</h2><p class="lede">用舒服的姿勢坐好，保持 3 秒，再看一看螢幕四角，這就是你的基準。每部顯示器都可以單獨校準。</p></div>
       <i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i>
     </div>
   </section>
 
-  <section class="chapter senses" data-stop="camera airpods iphone" aria-label="Evenback 怎麼判斷坐姿">
-    <div class="pin"><div class="steps">
-      <div data-step class="is-on"><h3>Mac 相機</h3><p>它看得出你離螢幕多近、頭有沒有歪、兩肩平不平。</p></div>
-      <div data-step><h3>AirPods</h3><p>戴上支援的 AirPods，就能測出頭低了多少。</p></div>
-      <div data-step><h3>iPhone 側面</h3><p>把它立在身旁，頭部前伸和彎腰駝背都看得到。<span class="pro">包含在 Pro 裡。</span></p></div>
-    </div></div>
+  <section class="senses">
+    <h2>Evenback 怎麼判斷坐姿</h2>
+    <div class="trio">
+      <figure><img src="img/studio/cam.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><figcaption><h3>Mac 相機</h3><p>它看得出你離螢幕多近、頭有沒有歪、兩肩平不平。</p></figcaption></figure>
+      <figure><img src="img/studio/buds.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><figcaption><h3>AirPods</h3><p>戴上支援的 AirPods，就能測出頭低了多少。</p></figcaption></figure>
+      <figure><img src="img/studio/phone.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><figcaption><h3>iPhone 側面</h3><p>把它立在身旁，頭部前伸和彎腰駝背都看得到。<span class="pro">包含在 Pro 裡。</span></p></figcaption></figure>
+    </div>
   </section>
 
-  <section class="breaks" data-stop="breaks">
-    <div>
+  <section class="breaks">
+    <div class="scene" data-seq="stand" data-frames="33" aria-hidden="true"><img src="img/studio/stand-00.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+    <div class="copy">
       <h2>久坐、久站提醒</h2>
       <p class="lede">久坐和久站分開提醒，預設坐 45 分鐘、站 30 分鐘，都可以改。開會、錄製螢幕和全螢幕看影片時不打擾。</p>
       <div class="nudge" data-state="sitting">
@@ -96,24 +103,22 @@
     </div>
   </section>
 
-  <section class="history" data-stop="history">
-    <div><h2>今天和最近 7 天</h2><p class="lede">今天坐正了多久，選單列裡隨時能看。Pro 還有最近 7 天的記錄，細到每個小時。</p></div>
+  <section class="history">
+    <div class="scene" aria-hidden="true"><img src="img/studio/wall.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></div>
+    <div class="copy"><h2>今天和最近 7 天</h2><p class="lede">今天坐正了多久，選單列裡隨時能看。Pro 還有最近 7 天的記錄，細到每個小時。</p></div>
     <div class="shots">
       <img src="img/zh-Hant-stats.png" width="1200" height="1240" loading="lazy" alt="Evenback Pro 顯示最近 7 天坐正的時間">
       <img src="img/zh-Hant-menu.png" width="640" height="1048" loading="lazy" alt="Evenback 選單，顯示今天坐正的時間">
     </div>
   </section>
 
-  <section class="privacy" data-stop="privacy">
-    <h2>影像只留在你的 Mac 上</h2>
-    <div class="ledger">
-      <div><h3>從不儲存</h3><ul><li>照片和影片</li><li>AirPods 的原始動作資料</li><li>你在開什麼會、錄什麼畫面</li></ul></div>
-      <div><h3>儲存在這部 Mac 上</h3><ul><li>設定和校準數值</li><li>體態快照的角度</li><li>最近幾天的時間</li></ul></div>
-    </div>
-    <p><a href="zh-Hant-privacy.html">查看隱私權政策</a></p>
+  <section class="privacy">
+    <div><h2>影像只留在你的 Mac 上</h2><p class="lede"><a href="zh-Hant-privacy.html">查看隱私權政策</a></p></div>
+    <div><h3>從不儲存</h3><ul><li>照片和影片</li><li>AirPods 的原始動作資料</li><li>你在開什麼會、錄什麼畫面</li></ul></div>
+    <div><h3>儲存在這部 Mac 上</h3><ul><li>設定和校準數值</li><li>體態快照的角度</li><li>最近幾天的時間</li></ul></div>
   </section>
 
-  <section class="price" id="pricing" data-stop="pricing">
+  <section class="price" id="pricing">
     <h2>價格</h2>
     <div class="plans">
       <div class="free"><h3>免費</h3><ul><li>用 Mac 相機檢查坐姿</li><li>螢幕模糊或只傳送通知</li><li>久坐、久站提醒</li><li>支援 AirPods</li><li>即時姿態和今日概況</li></ul></div>
@@ -121,14 +126,15 @@
     </div>
   </section>
 
-  <section class="close" data-stop="close">
-    <div>
+  <section class="close">
+    <div class="scene" aria-hidden="true"><img src="img/studio/close.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></div>
+    <div class="copy">
       <h2>Evenback</h2>
       <p class="lede">需要 macOS 14 或以上版本。</p>
       <div class="acts"><span class="btn btn-solid">即將登上 Mac App Store</span></div>
     </div>
   </section>
 </main>
-<footer class="foot"><p>Evenback 是坐姿提醒工具，不是醫療器材，不提供診斷或治療。</p><a href="zh-Hant-support.html">支援</a><a href="zh-Hant-privacy.html">隱私權</a></footer>
+<footer class="foot dusk"><p>Evenback 是坐姿提醒工具，不是醫療器材，不提供診斷或治療。</p><a href="zh-Hant-support.html">支援</a><a href="zh-Hant-privacy.html">隱私權</a></footer>
 </body>
 </html>

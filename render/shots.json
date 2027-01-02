@@ -1,0 +1,334 @@
+{
+ "base": {
+  "w": 1920,
+  "h": 1200,
+  "spp": 96,
+  "focal": 3.6,
+  "stool": 1,
+  "desk": 1,
+  "sunGain": 0.72,
+  "pitch": 7,
+  "sx": 0.5,
+  "room": [
+   0.7,
+   0.785,
+   0.88
+  ],
+  "sky": [
+   0.56,
+   0.645,
+   0.765
+  ]
+ },
+ "shots": {
+  "hero": {
+   "yaw": -26,
+   "dist": 3.75,
+   "target": [
+    0.46,
+    0.8,
+    0
+   ],
+   "sx": 0.56,
+   "sy": -0.04,
+   "sunYaw": 38,
+   "sunPitch": 31,
+   "wallYaw": -8,
+   "wallDist": 1.7,
+   "winAt": [
+    0.35,
+    0.95,
+    -0.5
+   ],
+   "winW": 1.0,
+   "winH": 1.15,
+   "frames": 24,
+   "keys": [
+    [
+     0,
+     {
+      "bend": 0
+     }
+    ],
+    [
+     1,
+     {
+      "bend": 1.22
+     }
+    ]
+   ]
+  },
+  "how": {
+   "yaw": -50,
+   "pitch": 8,
+   "dist": 2.45,
+   "target": [
+    0.62,
+    1.02,
+    0
+   ],
+   "sx": -0.5,
+   "sy": 0.0,
+   "sunYaw": 8,
+   "sunPitch": 30,
+   "wallYaw": -34,
+   "winAt": [
+    0.2,
+    0.9,
+    0
+   ],
+   "aperture": 0.01,
+   "frames": 24,
+   "keys": [
+    [
+     0,
+     {
+      "bend": 0
+     }
+    ],
+    [
+     1,
+     {
+      "bend": 1.22
+     }
+    ]
+   ]
+  },
+  "look": {
+   "yaw": 90,
+   "desk": 0,
+   "target": [
+    0.05,
+    1.07,
+    0
+   ],
+   "dist": 2.0,
+   "sx": 0,
+   "sy": -0.5,
+   "sunYaw": 42,
+   "sunPitch": 34,
+   "wallYaw": 78,
+   "winAt": [
+    -0.9,
+    1.1,
+    0.1
+   ],
+   "winW": 1.1,
+   "frames": 33,
+   "ease": true,
+   "keys": [
+    [
+     0,
+     {
+      "lookYaw": 0,
+      "lookPitch": 0
+     }
+    ],
+    [
+     0.1875,
+     {
+      "lookYaw": -30,
+      "lookPitch": 15
+     }
+    ],
+    [
+     0.40625,
+     {
+      "lookYaw": 30,
+      "lookPitch": 15
+     }
+    ],
+    [
+     0.59375,
+     {
+      "lookYaw": 30,
+      "lookPitch": -14
+     }
+    ],
+    [
+     0.8125,
+     {
+      "lookYaw": -30,
+      "lookPitch": -14
+     }
+    ],
+    [
+     1,
+     {
+      "lookYaw": 0,
+      "lookPitch": 0
+     }
+    ]
+   ]
+  },
+  "cam": {
+   "yaw": 97,
+   "pitch": 23,
+   "dist": 1.85,
+   "target": [
+    0.06,
+    1.08,
+    0
+   ],
+   "sx": 0.02,
+   "sy": -0.26,
+   "sunYaw": 45,
+   "sunPitch": 36,
+   "wallYaw": 84,
+   "aperture": 0.022,
+   "winAt": [
+    -0.7,
+    1.0,
+    0.1
+   ],
+   "winW": 1.2
+  },
+  "buds": {
+   "yaw": 28,
+   "pitch": 4,
+   "dist": 1.15,
+   "target": [
+    0.1,
+    1.16,
+    0
+   ],
+   "desk": 0,
+   "buds": 1,
+   "sx": 0,
+   "sunYaw": 52,
+   "sunPitch": 30,
+   "wallYaw": 20,
+   "aperture": 0.012
+  },
+  "phone": {
+   "yaw": 166,
+   "pitch": 4,
+   "dist": 2.0,
+   "target": [
+    0.24,
+    1.0,
+    -0.2
+   ],
+   "phone": 1,
+   "sx": -0.12,
+   "bend": 0.6,
+   "sunYaw": 112,
+   "sunPitch": 32,
+   "wallYaw": 174,
+   "aperture": 0.014,
+   "focus": 1.85,
+   "winAt": [
+    0.0,
+    1.0,
+    0.5
+   ],
+   "winW": 1.2
+  },
+  "stand": {
+   "yaw": -24,
+   "desk": 0,
+   "target": [
+    0.25,
+    0.98,
+    0
+   ],
+   "dist": 4.75,
+   "sx": -0.62,
+   "sy": -0.13,
+   "stand": 1,
+   "sunYaw": 36,
+   "sunPitch": 30,
+   "wallYaw": -8,
+   "winAt": [
+    0.3,
+    1.0,
+    -0.6
+   ],
+   "winW": 1.1,
+   "frames": 33,
+   "ease": true,
+   "keys": [
+    [
+     0,
+     {
+      "stand": 0,
+      "reach": 0
+     }
+    ],
+    [
+     0.5,
+     {
+      "stand": 1,
+      "reach": 0
+     }
+    ],
+    [
+     1,
+     {
+      "stand": 1,
+      "reach": 1
+     }
+    ]
+   ]
+  },
+  "close": {
+   "yaw": -28,
+   "pitch": 5,
+   "target": [
+    0.5,
+    0.9,
+    0
+   ],
+   "dist": 4.0,
+   "sx": -0.62,
+   "sy": -0.06,
+   "sunYaw": 46,
+   "sunPitch": 20,
+   "wallYaw": -10,
+   "sunCol": [
+    3.0,
+    1.72,
+    0.86
+   ],
+   "sunGain": 1.05,
+   "sky": [
+    0.47,
+    0.5,
+    0.62
+   ],
+   "winAt": [
+    0.5,
+    0.85,
+    -0.5
+   ],
+   "winW": 1.5,
+   "winH": 0.9,
+   "panesX": 3,
+   "panesY": 2
+  },
+  "wall": {
+   "yaw": 0,
+   "stool": 0,
+   "desk": 0,
+   "target": [
+    30,
+    1.2,
+    0
+   ],
+   "dist": 6,
+   "sx": 0,
+   "sunYaw": 40,
+   "sunPitch": 34,
+   "wallYaw": 0,
+   "wallDist": 1.5,
+   "winAt": [
+    31,
+    0.9,
+    0
+   ],
+   "winW": 1.6,
+   "winH": 1.6,
+   "panesX": 3
+  }
+ }
+}

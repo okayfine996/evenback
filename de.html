@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Evenback: Haltungserinnerung für den Mac</title>
 <meta name="description" content="Evenback ist eine Haltungserinnerung für die Mac-Menüleiste. Du kalibrierst einmal in guter Haltung. Nimmst du sie wieder ein, wird der Bildschirm klar. Das Video verlässt deinen Mac nie.">
-<meta name="theme-color" content="#0a2fb5">
+<meta name="theme-color" content="#bccde4">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Evenback: Haltungserinnerung für den Mac">
 <meta property="og:description" content="Evenback ist eine Haltungserinnerung für die Mac-Menüleiste. Du kalibrierst einmal in guter Haltung. Nimmst du sie wieder ein, wird der Bildschirm klar. Das Video verlässt deinen Mac nie.">
@@ -33,12 +33,10 @@
 <link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="preload" href="assets/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="assets/scene.js">
-<script type="application/json" id="screen-copy">["Notizen für Donnerstag","Der Entwurf ist fast fertig. Drei Dinge fehlen noch:","","Die Einleitung kürzen. Sie kommt zu spät zum Punkt.","Die Zahlen in Teil zwei mit dem neuen Bericht abgleichen.","Mina fragen, ob die Fotos fertig sind.","","Wenn das bis mittags klappt, lesen wir nachmittags alles durch und schicken es vor fünf ab."]</script>
+<script>document.documentElement.classList.add('js')</script>
 <script type="module" src="assets/site.js"></script>
 </head>
 <body>
-<div class="stage" aria-hidden="true"><canvas id="scene"></canvas><canvas id="lines"></canvas></div>
 <nav class="nav">
   <a class="mark" href="de.html"><img src="img/icon.png" alt="" width="34" height="34">Evenback</a>
   <a class="opt" href="#how">So geht’s</a>
@@ -48,37 +46,46 @@
   <details class="langs"><summary aria-label="Sprache: Deutsch">Deutsch</summary><ul><li><a href="de.html" lang="de" hreflang="de" aria-current="true">Deutsch</a></li><li><a href="index.html" lang="en" hreflang="en">English</a></li><li><a href="es.html" lang="es" hreflang="es">Español</a></li><li><a href="fr.html" lang="fr" hreflang="fr">Français</a></li><li><a href="id.html" lang="id" hreflang="id">Indonesia</a></li><li><a href="it.html" lang="it" hreflang="it">Italiano</a></li><li><a href="nl.html" lang="nl" hreflang="nl">Nederlands</a></li><li><a href="pl.html" lang="pl" hreflang="pl">Polski</a></li><li><a href="pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="vi.html" lang="vi" hreflang="vi">Tiếng Việt</a></li><li><a href="tr.html" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="ru.html" lang="ru" hreflang="ru">Русский</a></li><li><a href="ko.html" lang="ko" hreflang="ko">한국어</a></li><li><a href="ja.html" lang="ja" hreflang="ja">日本語</a></li><li><a href="zh.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="zh-Hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li></ul></details>
 </nav>
 <main>
-  <section class="hero" data-stop="hero">
-    <h1 class="softens">Bei krummer Haltung wird der Bildschirm unscharf</h1>
-    <p class="lede softens">Evenback ist eine Haltungserinnerung für die Mac-Menüleiste. Du kalibrierst einmal in guter Haltung. Nimmst du sie wieder ein, wird der Bildschirm klar.</p>
-    <div class="acts"><span class="btn btn-solid">Bald im Mac App Store</span><button class="btn btn-hold" type="button" data-hold data-release="Loslassen und aufrichten"><span>Halten und krumm sitzen</span></button></div>
+  <section class="hero">
+    <div class="scene" data-seq="hero" data-frames="24" aria-hidden="true"><img src="img/studio/hero-00.webp" width="1920" height="1200" alt="" fetchpriority="high" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+    <div class="copy">
+      <h1 class="softens">Bei krummer Haltung wird der Bildschirm unscharf</h1>
+      <p class="lede softens">Evenback ist eine Haltungserinnerung für die Mac-Menüleiste. Du kalibrierst einmal in guter Haltung. Nimmst du sie wieder ein, wird der Bildschirm klar.</p>
+      <div class="acts"><span class="btn btn-solid">Bald im Mac App Store</span><button class="btn btn-hold" type="button" data-hold data-release="Loslassen und aufrichten"><span>Halten und krumm sitzen</span></button></div>
+    </div>
   </section>
 
-  <section class="chapter from-right" id="how" data-stop="sharp soft clear" aria-label="So funktioniert die Unschärfe">
-    <div class="pin"><div class="steps">
-      <div data-step class="is-on"><h3>Kleine Bewegungen zählen nicht</h3><p>Du kannst auf dem Stuhl rutschen oder dich umsehen, ohne dass etwas passiert.</p></div>
-      <div data-step><h3>Vorbeugen macht das Bild unscharf</h3><p>Die Unschärfe beginnt schwach und nimmt zu, je weiter du dich vorbeugst.</p></div>
-      <div data-step><h3>Aufsetzen macht es wieder klar</h3><p>Es gibt kein Fenster zum Wegklicken. Wer keine Unschärfe möchte, stellt in den Einstellungen auf Mitteilungen um.</p></div>
-    </div></div>
-  </section>
-
-  <section class="learn" data-stop="learn">
+  <section class="how" id="how" aria-label="So funktioniert die Unschärfe">
     <div class="pin">
-      <div><h2>Haltung kalibrieren</h2><p class="lede">Setz dich bequem hin, halte drei Sekunden still und schau dann in jede Ecke des Bildschirms. Das ist deine Referenz, und jeder Bildschirm kann eine eigene haben.</p></div>
+      <div class="scene" data-seq="how" data-frames="24" aria-hidden="true"><img src="img/studio/how-00.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+      <div class="steps">
+        <div data-step class="is-on"><h2>Kleine Bewegungen zählen nicht</h2><p class="lede">Du kannst auf dem Stuhl rutschen oder dich umsehen, ohne dass etwas passiert.</p></div>
+        <div data-step><h2>Vorbeugen macht das Bild unscharf</h2><p class="lede">Die Unschärfe beginnt schwach und nimmt zu, je weiter du dich vorbeugst.</p></div>
+        <div data-step><h2>Aufsetzen macht es wieder klar</h2><p class="lede">Es gibt kein Fenster zum Wegklicken. Wer keine Unschärfe möchte, stellt in den Einstellungen auf Mitteilungen um.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="look">
+    <div class="pin">
+      <div class="scene" data-seq="look" data-frames="33" aria-hidden="true"><img src="img/studio/look-00.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+      <div class="copy"><h2>Haltung kalibrieren</h2><p class="lede">Setz dich bequem hin, halte drei Sekunden still und schau dann in jede Ecke des Bildschirms. Das ist deine Referenz, und jeder Bildschirm kann eine eigene haben.</p></div>
       <i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i>
     </div>
   </section>
 
-  <section class="chapter senses" data-stop="camera airpods iphone" aria-label="Worauf Evenback achtet">
-    <div class="pin"><div class="steps">
-      <div data-step class="is-on"><h3>Mac-Kamera</h3><p>Sie erkennt, wie nah du bist, ob dein Kopf geneigt ist und ob deine Schultern gerade sind.</p></div>
-      <div data-step><h3>AirPods</h3><p>Mit unterstützten AirPods misst Evenback, wie weit dein Kopf gesenkt ist.</p></div>
-      <div data-step><h3>iPhone-Seitenansicht</h3><p>Stell es neben dich, um einen vorgeschobenen Kopf oder Rundrücken zu erkennen. <span class="pro">In Pro enthalten.</span></p></div>
-    </div></div>
+  <section class="senses">
+    <h2>Worauf Evenback achtet</h2>
+    <div class="trio">
+      <figure><img src="img/studio/cam.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><figcaption><h3>Mac-Kamera</h3><p>Sie erkennt, wie nah du bist, ob dein Kopf geneigt ist und ob deine Schultern gerade sind.</p></figcaption></figure>
+      <figure><img src="img/studio/buds.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><figcaption><h3>AirPods</h3><p>Mit unterstützten AirPods misst Evenback, wie weit dein Kopf gesenkt ist.</p></figcaption></figure>
+      <figure><img src="img/studio/phone.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><figcaption><h3>iPhone-Seitenansicht</h3><p>Stell es neben dich, um einen vorgeschobenen Kopf oder Rundrücken zu erkennen. <span class="pro">In Pro enthalten.</span></p></figcaption></figure>
+    </div>
   </section>
 
-  <section class="breaks" data-stop="breaks">
-    <div>
+  <section class="breaks">
+    <div class="scene" data-seq="stand" data-frames="33" aria-hidden="true"><img src="img/studio/stand-00.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+    <div class="copy">
       <h2>Erinnerungen fürs Sitzen und Stehen</h2>
       <p class="lede">Sitzen und Stehen haben eigene Grenzen: 45 und 30 Minuten, wenn du nichts änderst. Bei Anrufen, Aufnahmen und Vollbildvideos bleibt Evenback still.</p>
       <div class="nudge" data-state="sitting">
@@ -96,24 +103,22 @@
     </div>
   </section>
 
-  <section class="history" data-stop="history">
-    <div><h2>Heute und die letzten sieben Tage</h2><p class="lede">Wie lange du heute aufrecht warst, steht immer in der Menüleiste. Pro zeigt dazu die letzten sieben Tage, bis auf die Stunde.</p></div>
+  <section class="history">
+    <div class="scene" aria-hidden="true"><img src="img/studio/wall.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></div>
+    <div class="copy"><h2>Heute und die letzten sieben Tage</h2><p class="lede">Wie lange du heute aufrecht warst, steht immer in der Menüleiste. Pro zeigt dazu die letzten sieben Tage, bis auf die Stunde.</p></div>
     <div class="shots">
       <img src="img/de-stats.png" width="1200" height="1240" loading="lazy" alt="Evenback Pro zeigt die aufrechte Zeit der letzten sieben Tage">
       <img src="img/de-menu.png" width="640" height="1048" loading="lazy" alt="Das Evenback-Menü zeigt die aufrechte Zeit von heute">
     </div>
   </section>
 
-  <section class="privacy" data-stop="privacy">
-    <h2>Das Video verlässt deinen Mac nie</h2>
-    <div class="ledger">
-      <div><h3>Nie gespeichert</h3><ul><li>Fotos oder Videos</li><li>Rohe Bewegungsdaten der AirPods</li><li>Welche Anrufe oder Aufnahmen liefen</li></ul></div>
-      <div><h3>Auf deinem Mac gespeichert</h3><ul><li>Einstellungen und Kalibrierungswerte</li><li>Winkel aus Haltungsaufnahmen</li><li>Gesamtzeiten der letzten Tage</li></ul></div>
-    </div>
-    <p><a href="de-privacy.html">Datenschutzrichtlinie lesen</a></p>
+  <section class="privacy">
+    <div><h2>Das Video verlässt deinen Mac nie</h2><p class="lede"><a href="de-privacy.html">Datenschutzrichtlinie lesen</a></p></div>
+    <div><h3>Nie gespeichert</h3><ul><li>Fotos oder Videos</li><li>Rohe Bewegungsdaten der AirPods</li><li>Welche Anrufe oder Aufnahmen liefen</li></ul></div>
+    <div><h3>Auf deinem Mac gespeichert</h3><ul><li>Einstellungen und Kalibrierungswerte</li><li>Winkel aus Haltungsaufnahmen</li><li>Gesamtzeiten der letzten Tage</li></ul></div>
   </section>
 
-  <section class="price" id="pricing" data-stop="pricing">
+  <section class="price" id="pricing">
     <h2>Preis</h2>
     <div class="plans">
       <div class="free"><h3>Kostenlos</h3><ul><li>Haltungsprüfung mit der Mac-Kamera</li><li>Unschärfe oder Mitteilungen</li><li>Erinnerungen fürs Sitzen und Stehen</li><li>Unterstützung für AirPods</li><li>Live-Haltung und Tagesübersicht</li></ul></div>
@@ -121,14 +126,15 @@
     </div>
   </section>
 
-  <section class="close" data-stop="close">
-    <div>
+  <section class="close">
+    <div class="scene" aria-hidden="true"><img src="img/studio/close.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></div>
+    <div class="copy">
       <h2>Evenback</h2>
       <p class="lede">Erfordert macOS 14 oder neuer.</p>
       <div class="acts"><span class="btn btn-solid">Bald im Mac App Store</span></div>
     </div>
   </section>
 </main>
-<footer class="foot"><p>Evenback ist eine Haltungserinnerung. Es ist kein Medizinprodukt und dient nicht der Diagnose oder Behandlung.</p><a href="de-support.html">Support</a><a href="de-privacy.html">Datenschutz</a></footer>
+<footer class="foot dusk"><p>Evenback ist eine Haltungserinnerung. Es ist kein Medizinprodukt und dient nicht der Diagnose oder Behandlung.</p><a href="de-support.html">Support</a><a href="de-privacy.html">Datenschutz</a></footer>
 </body>
 </html>

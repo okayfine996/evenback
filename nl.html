@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Evenback: houdingsherinneringen voor de Mac</title>
 <meta name="description" content="Evenback is een houdingsherinnering in de menubalk van je Mac. Je kalibreert één keer in een goede houding. Ga je weer zo zitten, dan wordt het scherm scherp. De video verlaat je Mac nooit.">
-<meta name="theme-color" content="#0a2fb5">
+<meta name="theme-color" content="#bccde4">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Evenback: houdingsherinneringen voor de Mac">
 <meta property="og:description" content="Evenback is een houdingsherinnering in de menubalk van je Mac. Je kalibreert één keer in een goede houding. Ga je weer zo zitten, dan wordt het scherm scherp. De video verlaat je Mac nooit.">
@@ -33,12 +33,10 @@
 <link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="preload" href="assets/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="assets/scene.js">
-<script type="application/json" id="screen-copy">["Notities voor donderdag","Het concept is bijna klaar. Er zijn nog drie dingen:","","De opening inkorten. Het duurt te lang voor het punt komt.","De cijfers in deel twee vergelijken met het nieuwe rapport.","Mina vragen of de foto’s klaar zijn.","","Als dat voor de lunch lukt, lezen we het ’s middags samen door en versturen we het voor vijven."]</script>
+<script>document.documentElement.classList.add('js')</script>
 <script type="module" src="assets/site.js"></script>
 </head>
 <body>
-<div class="stage" aria-hidden="true"><canvas id="scene"></canvas><canvas id="lines"></canvas></div>
 <nav class="nav">
   <a class="mark" href="nl.html"><img src="img/icon.png" alt="" width="34" height="34">Evenback</a>
   <a class="opt" href="#how">Zo werkt het</a>
@@ -48,37 +46,46 @@
   <details class="langs"><summary aria-label="Taal: Nederlands">Nederlands</summary><ul><li><a href="de.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="index.html" lang="en" hreflang="en">English</a></li><li><a href="es.html" lang="es" hreflang="es">Español</a></li><li><a href="fr.html" lang="fr" hreflang="fr">Français</a></li><li><a href="id.html" lang="id" hreflang="id">Indonesia</a></li><li><a href="it.html" lang="it" hreflang="it">Italiano</a></li><li><a href="nl.html" lang="nl" hreflang="nl" aria-current="true">Nederlands</a></li><li><a href="pl.html" lang="pl" hreflang="pl">Polski</a></li><li><a href="pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="vi.html" lang="vi" hreflang="vi">Tiếng Việt</a></li><li><a href="tr.html" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="ru.html" lang="ru" hreflang="ru">Русский</a></li><li><a href="ko.html" lang="ko" hreflang="ko">한국어</a></li><li><a href="ja.html" lang="ja" hreflang="ja">日本語</a></li><li><a href="zh.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="zh-Hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li></ul></details>
 </nav>
 <main>
-  <section class="hero" data-stop="hero">
-    <h1 class="softens">Je scherm vervaagt als je onderuitzakt</h1>
-    <p class="lede softens">Evenback is een houdingsherinnering in de menubalk van je Mac. Je kalibreert één keer in een goede houding. Ga je weer zo zitten, dan wordt het scherm scherp.</p>
-    <div class="acts"><span class="btn btn-solid">Binnenkort in de Mac App Store</span><button class="btn btn-hold" type="button" data-hold data-release="Laat los en zit rechtop"><span>Houd vast om in te zakken</span></button></div>
+  <section class="hero">
+    <div class="scene" data-seq="hero" data-frames="24" aria-hidden="true"><img src="img/studio/hero-00.webp" width="1920" height="1200" alt="" fetchpriority="high" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+    <div class="copy">
+      <h1 class="softens">Je scherm vervaagt als je onderuitzakt</h1>
+      <p class="lede softens">Evenback is een houdingsherinnering in de menubalk van je Mac. Je kalibreert één keer in een goede houding. Ga je weer zo zitten, dan wordt het scherm scherp.</p>
+      <div class="acts"><span class="btn btn-solid">Binnenkort in de Mac App Store</span><button class="btn btn-hold" type="button" data-hold data-release="Laat los en zit rechtop"><span>Houd vast om in te zakken</span></button></div>
+    </div>
   </section>
 
-  <section class="chapter from-right" id="how" data-stop="sharp soft clear" aria-label="Zo werkt de vervaging">
-    <div class="pin"><div class="steps">
-      <div data-step class="is-on"><h3>Kleine bewegingen tellen niet mee</h3><p>Je kunt verzitten of om je heen kijken zonder dat er iets gebeurt.</p></div>
-      <div data-step><h3>Voorover leunen vervaagt het scherm</h3><p>De vervaging begint licht en neemt toe naarmate je verder leunt.</p></div>
-      <div data-step><h3>Rechtop zitten maakt het weer scherp</h3><p>Er is geen venster om te sluiten. Wil je geen vervaging, kies dan meldingen in de instellingen.</p></div>
-    </div></div>
-  </section>
-
-  <section class="learn" data-stop="learn">
+  <section class="how" id="how" aria-label="Zo werkt de vervaging">
     <div class="pin">
-      <div><h2>Kalibreer je houding</h2><p class="lede">Ga goed zitten, blijf drie seconden stil en kijk dan naar elke hoek van het scherm. Dat is je uitgangspunt, en elk scherm kan een eigen hebben.</p></div>
+      <div class="scene" data-seq="how" data-frames="24" aria-hidden="true"><img src="img/studio/how-00.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+      <div class="steps">
+        <div data-step class="is-on"><h2>Kleine bewegingen tellen niet mee</h2><p class="lede">Je kunt verzitten of om je heen kijken zonder dat er iets gebeurt.</p></div>
+        <div data-step><h2>Voorover leunen vervaagt het scherm</h2><p class="lede">De vervaging begint licht en neemt toe naarmate je verder leunt.</p></div>
+        <div data-step><h2>Rechtop zitten maakt het weer scherp</h2><p class="lede">Er is geen venster om te sluiten. Wil je geen vervaging, kies dan meldingen in de instellingen.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="look">
+    <div class="pin">
+      <div class="scene" data-seq="look" data-frames="33" aria-hidden="true"><img src="img/studio/look-00.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+      <div class="copy"><h2>Kalibreer je houding</h2><p class="lede">Ga goed zitten, blijf drie seconden stil en kijk dan naar elke hoek van het scherm. Dat is je uitgangspunt, en elk scherm kan een eigen hebben.</p></div>
       <i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i>
     </div>
   </section>
 
-  <section class="chapter senses" data-stop="camera airpods iphone" aria-label="Waar Evenback naar kijkt">
-    <div class="pin"><div class="steps">
-      <div data-step class="is-on"><h3>Mac-camera</h3><p>Die ziet hoe dichtbij je zit, of je hoofd scheef staat en of je schouders recht zijn.</p></div>
-      <div data-step><h3>AirPods</h3><p>Met ondersteunde AirPods meet Evenback hoe ver je hoofd naar beneden hangt.</p></div>
-      <div data-step><h3>iPhone-zijaanzicht</h3><p>Zet hem naast je om een hoofd dat naar voren steekt of een kromme rug te zien. <span class="pro">Inbegrepen bij Pro.</span></p></div>
-    </div></div>
+  <section class="senses">
+    <h2>Waar Evenback naar kijkt</h2>
+    <div class="trio">
+      <figure><img src="img/studio/cam.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><figcaption><h3>Mac-camera</h3><p>Die ziet hoe dichtbij je zit, of je hoofd scheef staat en of je schouders recht zijn.</p></figcaption></figure>
+      <figure><img src="img/studio/buds.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><figcaption><h3>AirPods</h3><p>Met ondersteunde AirPods meet Evenback hoe ver je hoofd naar beneden hangt.</p></figcaption></figure>
+      <figure><img src="img/studio/phone.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><figcaption><h3>iPhone-zijaanzicht</h3><p>Zet hem naast je om een hoofd dat naar voren steekt of een kromme rug te zien. <span class="pro">Inbegrepen bij Pro.</span></p></figcaption></figure>
+    </div>
   </section>
 
-  <section class="breaks" data-stop="breaks">
-    <div>
+  <section class="breaks">
+    <div class="scene" data-seq="stand" data-frames="33" aria-hidden="true"><img src="img/studio/stand-00.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+    <div class="copy">
       <h2>Herinneringen voor zitten en staan</h2>
       <p class="lede">Zitten en staan hebben elk een eigen limiet: 45 en 30 minuten, tenzij je dat aanpast. Tijdens gesprekken, opnamen en video op volledig scherm blijft Evenback stil.</p>
       <div class="nudge" data-state="sitting">
@@ -96,24 +103,22 @@
     </div>
   </section>
 
-  <section class="history" data-stop="history">
-    <div><h2>Vandaag en de laatste zeven dagen</h2><p class="lede">Hoe lang je vandaag rechtop zat, staat altijd in de menubalk. Pro voegt de laatste zeven dagen toe, tot op het uur.</p></div>
+  <section class="history">
+    <div class="scene" aria-hidden="true"><img src="img/studio/wall.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></div>
+    <div class="copy"><h2>Vandaag en de laatste zeven dagen</h2><p class="lede">Hoe lang je vandaag rechtop zat, staat altijd in de menubalk. Pro voegt de laatste zeven dagen toe, tot op het uur.</p></div>
     <div class="shots">
       <img src="img/nl-stats.png" width="1200" height="1240" loading="lazy" alt="Evenback Pro toont de tijd rechtop van de laatste zeven dagen">
       <img src="img/nl-menu.png" width="640" height="1050" loading="lazy" alt="Het menu van Evenback toont de tijd rechtop van vandaag">
     </div>
   </section>
 
-  <section class="privacy" data-stop="privacy">
-    <h2>De video verlaat je Mac nooit</h2>
-    <div class="ledger">
-      <div><h3>Nooit bewaard</h3><ul><li>Foto’s of video’s</li><li>Ruwe bewegingen van AirPods</li><li>Welke gesprekken of opnamen er liepen</li></ul></div>
-      <div><h3>Bewaard op je Mac</h3><ul><li>Instellingen en kalibratiewaarden</li><li>Hoeken uit momentopnamen van je houding</li><li>Totale tijden van de laatste dagen</li></ul></div>
-    </div>
-    <p><a href="nl-privacy.html">Lees het privacybeleid</a></p>
+  <section class="privacy">
+    <div><h2>De video verlaat je Mac nooit</h2><p class="lede"><a href="nl-privacy.html">Lees het privacybeleid</a></p></div>
+    <div><h3>Nooit bewaard</h3><ul><li>Foto’s of video’s</li><li>Ruwe bewegingen van AirPods</li><li>Welke gesprekken of opnamen er liepen</li></ul></div>
+    <div><h3>Bewaard op je Mac</h3><ul><li>Instellingen en kalibratiewaarden</li><li>Hoeken uit momentopnamen van je houding</li><li>Totale tijden van de laatste dagen</li></ul></div>
   </section>
 
-  <section class="price" id="pricing" data-stop="pricing">
+  <section class="price" id="pricing">
     <h2>Prijs</h2>
     <div class="plans">
       <div class="free"><h3>Gratis</h3><ul><li>Houding controleren met de Mac-camera</li><li>Vervaging of meldingen</li><li>Herinneringen voor zitten en staan</li><li>Werkt met AirPods</li><li>Livehouding en overzicht van vandaag</li></ul></div>
@@ -121,14 +126,15 @@
     </div>
   </section>
 
-  <section class="close" data-stop="close">
-    <div>
+  <section class="close">
+    <div class="scene" aria-hidden="true"><img src="img/studio/close.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></div>
+    <div class="copy">
       <h2>Evenback</h2>
       <p class="lede">Vereist macOS 14 of nieuwer.</p>
       <div class="acts"><span class="btn btn-solid">Binnenkort in de Mac App Store</span></div>
     </div>
   </section>
 </main>
-<footer class="foot"><p>Evenback is een houdingsherinnering. Het is geen medisch hulpmiddel en stelt geen diagnose en behandelt geen aandoening.</p><a href="nl-support.html">Ondersteuning</a><a href="nl-privacy.html">Privacy</a></footer>
+<footer class="foot dusk"><p>Evenback is een houdingsherinnering. Het is geen medisch hulpmiddel en stelt geen diagnose en behandelt geen aandoening.</p><a href="nl-support.html">Ondersteuning</a><a href="nl-privacy.html">Privacy</a></footer>
 </body>
 </html>

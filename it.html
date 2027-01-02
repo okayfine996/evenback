@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Evenback: promemoria posturali per Mac</title>
 <meta name="description" content="Evenback è un promemoria per la postura nella barra dei menu del Mac. Lo calibri una volta in una buona posizione e lo schermo torna nitido quando la ritrovi. Il video non lascia mai il tuo Mac.">
-<meta name="theme-color" content="#0a2fb5">
+<meta name="theme-color" content="#bccde4">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Evenback: promemoria posturali per Mac">
 <meta property="og:description" content="Evenback è un promemoria per la postura nella barra dei menu del Mac. Lo calibri una volta in una buona posizione e lo schermo torna nitido quando la ritrovi. Il video non lascia mai il tuo Mac.">
@@ -33,12 +33,10 @@
 <link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="preload" href="assets/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="assets/scene.js">
-<script type="application/json" id="screen-copy">["Note per giovedì","La bozza è quasi pronta. Mancano tre cose:","","Accorciare l’inizio. Ci mette troppo ad arrivare al punto.","Confrontare i dati della parte due con il nuovo rapporto.","Chiedere a Mina se le foto sono pronte.","","Se finiamo entro pranzo, rileggiamo insieme nel pomeriggio e inviamo prima delle cinque."]</script>
+<script>document.documentElement.classList.add('js')</script>
 <script type="module" src="assets/site.js"></script>
 </head>
 <body>
-<div class="stage" aria-hidden="true"><canvas id="scene"></canvas><canvas id="lines"></canvas></div>
 <nav class="nav">
   <a class="mark" href="it.html"><img src="img/icon.png" alt="" width="34" height="34">Evenback</a>
   <a class="opt" href="#how">Come funziona</a>
@@ -48,37 +46,46 @@
   <details class="langs"><summary aria-label="Lingua: Italiano">Italiano</summary><ul><li><a href="de.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="index.html" lang="en" hreflang="en">English</a></li><li><a href="es.html" lang="es" hreflang="es">Español</a></li><li><a href="fr.html" lang="fr" hreflang="fr">Français</a></li><li><a href="id.html" lang="id" hreflang="id">Indonesia</a></li><li><a href="it.html" lang="it" hreflang="it" aria-current="true">Italiano</a></li><li><a href="nl.html" lang="nl" hreflang="nl">Nederlands</a></li><li><a href="pl.html" lang="pl" hreflang="pl">Polski</a></li><li><a href="pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="vi.html" lang="vi" hreflang="vi">Tiếng Việt</a></li><li><a href="tr.html" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="ru.html" lang="ru" hreflang="ru">Русский</a></li><li><a href="ko.html" lang="ko" hreflang="ko">한국어</a></li><li><a href="ja.html" lang="ja" hreflang="ja">日本語</a></li><li><a href="zh.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="zh-Hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li></ul></details>
 </nav>
 <main>
-  <section class="hero" data-stop="hero">
-    <h1 class="softens">Lo schermo si sfoca quando ti incurvi</h1>
-    <p class="lede softens">Evenback è un promemoria per la postura nella barra dei menu del Mac. Lo calibri una volta in una buona posizione e lo schermo torna nitido quando la ritrovi.</p>
-    <div class="acts"><span class="btn btn-solid">In arrivo sul Mac App Store</span><button class="btn btn-hold" type="button" data-hold data-release="Rilascia per raddrizzarti"><span>Tieni premuto per incurvarti</span></button></div>
+  <section class="hero">
+    <div class="scene" data-seq="hero" data-frames="24" aria-hidden="true"><img src="img/studio/hero-00.webp" width="1920" height="1200" alt="" fetchpriority="high" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+    <div class="copy">
+      <h1 class="softens">Lo schermo si sfoca quando ti incurvi</h1>
+      <p class="lede softens">Evenback è un promemoria per la postura nella barra dei menu del Mac. Lo calibri una volta in una buona posizione e lo schermo torna nitido quando la ritrovi.</p>
+      <div class="acts"><span class="btn btn-solid">In arrivo sul Mac App Store</span><button class="btn btn-hold" type="button" data-hold data-release="Rilascia per raddrizzarti"><span>Tieni premuto per incurvarti</span></button></div>
+    </div>
   </section>
 
-  <section class="chapter from-right" id="how" data-stop="sharp soft clear" aria-label="Come funziona la sfocatura">
-    <div class="pin"><div class="steps">
-      <div data-step class="is-on"><h3>I piccoli movimenti non contano</h3><p>Puoi muoverti sulla sedia o guardarti intorno senza che succeda nulla.</p></div>
-      <div data-step><h3>Se ti sporgi, lo schermo si sfoca</h3><p>La sfocatura parte leggera e aumenta quanto più ti sporgi.</p></div>
-      <div data-step><h3>Torna nitido quando ti raddrizzi</h3><p>Non ci sono finestre da chiudere. Se non vuoi la sfocatura, passa alle notifiche nelle impostazioni.</p></div>
-    </div></div>
-  </section>
-
-  <section class="learn" data-stop="learn">
+  <section class="how" id="how" aria-label="Come funziona la sfocatura">
     <div class="pin">
-      <div><h2>Calibra la postura</h2><p class="lede">Mettiti comodo, resta fermo tre secondi, poi guarda ogni angolo dello schermo. Quello è il tuo riferimento, e ogni schermo può avere il suo.</p></div>
+      <div class="scene" data-seq="how" data-frames="24" aria-hidden="true"><img src="img/studio/how-00.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+      <div class="steps">
+        <div data-step class="is-on"><h2>I piccoli movimenti non contano</h2><p class="lede">Puoi muoverti sulla sedia o guardarti intorno senza che succeda nulla.</p></div>
+        <div data-step><h2>Se ti sporgi, lo schermo si sfoca</h2><p class="lede">La sfocatura parte leggera e aumenta quanto più ti sporgi.</p></div>
+        <div data-step><h2>Torna nitido quando ti raddrizzi</h2><p class="lede">Non ci sono finestre da chiudere. Se non vuoi la sfocatura, passa alle notifiche nelle impostazioni.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="look">
+    <div class="pin">
+      <div class="scene" data-seq="look" data-frames="33" aria-hidden="true"><img src="img/studio/look-00.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+      <div class="copy"><h2>Calibra la postura</h2><p class="lede">Mettiti comodo, resta fermo tre secondi, poi guarda ogni angolo dello schermo. Quello è il tuo riferimento, e ogni schermo può avere il suo.</p></div>
       <i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i>
     </div>
   </section>
 
-  <section class="chapter senses" data-stop="camera airpods iphone" aria-label="Che cosa osserva Evenback">
-    <div class="pin"><div class="steps">
-      <div data-step class="is-on"><h3>Fotocamera del Mac</h3><p>Vede quanto sei vicino, se inclini la testa e se le spalle sono allineate.</p></div>
-      <div data-step><h3>AirPods</h3><p>Con AirPods compatibili, Evenback misura quanto abbassi la testa.</p></div>
-      <div data-step><h3>Vista laterale iPhone</h3><p>Mettilo accanto a te per notare la testa in avanti o la schiena curva. <span class="pro">Incluso in Pro.</span></p></div>
-    </div></div>
+  <section class="senses">
+    <h2>Che cosa osserva Evenback</h2>
+    <div class="trio">
+      <figure><img src="img/studio/cam.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><figcaption><h3>Fotocamera del Mac</h3><p>Vede quanto sei vicino, se inclini la testa e se le spalle sono allineate.</p></figcaption></figure>
+      <figure><img src="img/studio/buds.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><figcaption><h3>AirPods</h3><p>Con AirPods compatibili, Evenback misura quanto abbassi la testa.</p></figcaption></figure>
+      <figure><img src="img/studio/phone.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><figcaption><h3>Vista laterale iPhone</h3><p>Mettilo accanto a te per notare la testa in avanti o la schiena curva. <span class="pro">Incluso in Pro.</span></p></figcaption></figure>
+    </div>
   </section>
 
-  <section class="breaks" data-stop="breaks">
-    <div>
+  <section class="breaks">
+    <div class="scene" data-seq="stand" data-frames="33" aria-hidden="true"><img src="img/studio/stand-00.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+    <div class="copy">
       <h2>Promemoria da seduto e in piedi</h2>
       <p class="lede">Seduto e in piedi hanno limiti diversi, 45 e 30 minuti se non li cambi. Evenback resta in silenzio durante chiamate, registrazioni e video a schermo intero.</p>
       <div class="nudge" data-state="sitting">
@@ -96,24 +103,22 @@
     </div>
   </section>
 
-  <section class="history" data-stop="history">
-    <div><h2>Oggi e gli ultimi sette giorni</h2><p class="lede">Il tempo passato eretto oggi è sempre nella barra dei menu. Pro aggiunge gli ultimi sette giorni, ora per ora.</p></div>
+  <section class="history">
+    <div class="scene" aria-hidden="true"><img src="img/studio/wall.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></div>
+    <div class="copy"><h2>Oggi e gli ultimi sette giorni</h2><p class="lede">Il tempo passato eretto oggi è sempre nella barra dei menu. Pro aggiunge gli ultimi sette giorni, ora per ora.</p></div>
     <div class="shots">
       <img src="img/it-stats.png" width="1200" height="1240" loading="lazy" alt="Evenback Pro mostra il tempo passato eretto negli ultimi sette giorni">
       <img src="img/it-menu.png" width="640" height="1050" loading="lazy" alt="Il menu di Evenback mostra il tempo passato eretto oggi">
     </div>
   </section>
 
-  <section class="privacy" data-stop="privacy">
-    <h2>Il video non lascia mai il tuo Mac</h2>
-    <div class="ledger">
-      <div><h3>Mai salvati</h3><ul><li>Foto o video</li><li>Movimenti grezzi degli AirPods</li><li>Quali chiamate o registrazioni erano in corso</li></ul></div>
-      <div><h3>Resta sul tuo Mac</h3><ul><li>Impostazioni e valori di calibrazione</li><li>Angoli delle istantanee della postura</li><li>Tempi totali degli ultimi giorni</li></ul></div>
-    </div>
-    <p><a href="it-privacy.html">Leggi l’informativa sulla privacy</a></p>
+  <section class="privacy">
+    <div><h2>Il video non lascia mai il tuo Mac</h2><p class="lede"><a href="it-privacy.html">Leggi l’informativa sulla privacy</a></p></div>
+    <div><h3>Mai salvati</h3><ul><li>Foto o video</li><li>Movimenti grezzi degli AirPods</li><li>Quali chiamate o registrazioni erano in corso</li></ul></div>
+    <div><h3>Resta sul tuo Mac</h3><ul><li>Impostazioni e valori di calibrazione</li><li>Angoli delle istantanee della postura</li><li>Tempi totali degli ultimi giorni</li></ul></div>
   </section>
 
-  <section class="price" id="pricing" data-stop="pricing">
+  <section class="price" id="pricing">
     <h2>Prezzo</h2>
     <div class="plans">
       <div class="free"><h3>Gratis</h3><ul><li>Controllo della postura con la fotocamera del Mac</li><li>Sfocatura o notifiche</li><li>Promemoria da seduto e in piedi</li><li>Compatibile con AirPods</li><li>Postura dal vivo e riepilogo di oggi</li></ul></div>
@@ -121,14 +126,15 @@
     </div>
   </section>
 
-  <section class="close" data-stop="close">
-    <div>
+  <section class="close">
+    <div class="scene" aria-hidden="true"><img src="img/studio/close.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></div>
+    <div class="copy">
       <h2>Evenback</h2>
       <p class="lede">Richiede macOS 14 o versioni successive.</p>
       <div class="acts"><span class="btn btn-solid">In arrivo sul Mac App Store</span></div>
     </div>
   </section>
 </main>
-<footer class="foot"><p>Evenback è un promemoria per la postura. Non è un dispositivo medico e non diagnostica né cura alcuna patologia.</p><a href="it-support.html">Supporto</a><a href="it-privacy.html">Privacy</a></footer>
+<footer class="foot dusk"><p>Evenback è un promemoria per la postura. Non è un dispositivo medico e non diagnostica né cura alcuna patologia.</p><a href="it-support.html">Supporto</a><a href="it-privacy.html">Privacy</a></footer>
 </body>
 </html>

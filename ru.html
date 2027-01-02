@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Evenback: напоминания об осанке для Mac</title>
 <meta name="description" content="Evenback напоминает об осанке из строки меню Mac. Откалибруйте его один раз в удобной ровной позе. Когда вы к ней вернётесь, экран снова станет чётким. Видео не покидает ваш Mac.">
-<meta name="theme-color" content="#0a2fb5">
+<meta name="theme-color" content="#bccde4">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Evenback: напоминания об осанке для Mac">
 <meta property="og:description" content="Evenback напоминает об осанке из строки меню Mac. Откалибруйте его один раз в удобной ровной позе. Когда вы к ней вернётесь, экран снова станет чётким. Видео не покидает ваш Mac.">
@@ -33,12 +33,10 @@
 <link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="preload" href="assets/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="assets/scene.js">
-<script type="application/json" id="screen-copy">["Заметки на четверг","Черновик почти готов. Осталось три дела:","","Сократить начало. Оно слишком долгое.","Сверить цифры во второй части с новым отчётом.","Спросить Мину, готовы ли фотографии.","","Если успеем до обеда, днём прочитаем всё вместе и отправим до пяти."]</script>
+<script>document.documentElement.classList.add('js')</script>
 <script type="module" src="assets/site.js"></script>
 </head>
 <body>
-<div class="stage" aria-hidden="true"><canvas id="scene"></canvas><canvas id="lines"></canvas></div>
 <nav class="nav">
   <a class="mark" href="ru.html"><img src="img/icon.png" alt="" width="34" height="34">Evenback</a>
   <a class="opt" href="#how">Как это работает</a>
@@ -48,37 +46,46 @@
   <details class="langs"><summary aria-label="Язык: Русский">Русский</summary><ul><li><a href="de.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="index.html" lang="en" hreflang="en">English</a></li><li><a href="es.html" lang="es" hreflang="es">Español</a></li><li><a href="fr.html" lang="fr" hreflang="fr">Français</a></li><li><a href="id.html" lang="id" hreflang="id">Indonesia</a></li><li><a href="it.html" lang="it" hreflang="it">Italiano</a></li><li><a href="nl.html" lang="nl" hreflang="nl">Nederlands</a></li><li><a href="pl.html" lang="pl" hreflang="pl">Polski</a></li><li><a href="pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="vi.html" lang="vi" hreflang="vi">Tiếng Việt</a></li><li><a href="tr.html" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="ru.html" lang="ru" hreflang="ru" aria-current="true">Русский</a></li><li><a href="ko.html" lang="ko" hreflang="ko">한국어</a></li><li><a href="ja.html" lang="ja" hreflang="ja">日本語</a></li><li><a href="zh.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="zh-Hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li></ul></details>
 </nav>
 <main>
-  <section class="hero" data-stop="hero">
-    <h1 class="softens">Когда вы сутулитесь, экран размывается</h1>
-    <p class="lede softens">Evenback напоминает об осанке из строки меню Mac. Откалибруйте его один раз в удобной ровной позе. Когда вы к ней вернётесь, экран снова станет чётким.</p>
-    <div class="acts"><span class="btn btn-solid">Скоро в Mac App Store</span><button class="btn btn-hold" type="button" data-hold data-release="Отпустите: ровная спина"><span>Удерживайте: сутулость</span></button></div>
+  <section class="hero">
+    <div class="scene" data-seq="hero" data-frames="24" aria-hidden="true"><img src="img/studio/hero-00.webp" width="1920" height="1200" alt="" fetchpriority="high" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+    <div class="copy">
+      <h1 class="softens">Когда вы сутулитесь, экран размывается</h1>
+      <p class="lede softens">Evenback напоминает об осанке из строки меню Mac. Откалибруйте его один раз в удобной ровной позе. Когда вы к ней вернётесь, экран снова станет чётким.</p>
+      <div class="acts"><span class="btn btn-solid">Скоро в Mac App Store</span><button class="btn btn-hold" type="button" data-hold data-release="Отпустите: ровная спина"><span>Удерживайте: сутулость</span></button></div>
+    </div>
   </section>
 
-  <section class="chapter from-right" id="how" data-stop="sharp soft clear" aria-label="Как работает размытие">
-    <div class="pin"><div class="steps">
-      <div data-step class="is-on"><h3>Мелкие движения не учитываются</h3><p>Можно поменять позу или посмотреть по сторонам, и ничего не произойдёт.</p></div>
-      <div data-step><h3>При наклоне экран размывается</h3><p>Сначала слабо, а чем ближе вы наклоняетесь, тем сильнее.</p></div>
-      <div data-step><h3>Если сесть ровно, всё проходит</h3><p>Закрывать ничего не нужно. Если размытие мешает, выберите в настройках уведомления.</p></div>
-    </div></div>
-  </section>
-
-  <section class="learn" data-stop="learn">
+  <section class="how" id="how" aria-label="Как работает размытие">
     <div class="pin">
-      <div><h2>Калибровка осанки</h2><p class="lede">Сядьте удобно, не двигайтесь три секунды, затем посмотрите в каждый угол экрана. Это ваш эталон, и у каждого экрана может быть свой.</p></div>
+      <div class="scene" data-seq="how" data-frames="24" aria-hidden="true"><img src="img/studio/how-00.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+      <div class="steps">
+        <div data-step class="is-on"><h2>Мелкие движения не учитываются</h2><p class="lede">Можно поменять позу или посмотреть по сторонам, и ничего не произойдёт.</p></div>
+        <div data-step><h2>При наклоне экран размывается</h2><p class="lede">Сначала слабо, а чем ближе вы наклоняетесь, тем сильнее.</p></div>
+        <div data-step><h2>Если сесть ровно, всё проходит</h2><p class="lede">Закрывать ничего не нужно. Если размытие мешает, выберите в настройках уведомления.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="look">
+    <div class="pin">
+      <div class="scene" data-seq="look" data-frames="33" aria-hidden="true"><img src="img/studio/look-00.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+      <div class="copy"><h2>Калибровка осанки</h2><p class="lede">Сядьте удобно, не двигайтесь три секунды, затем посмотрите в каждый угол экрана. Это ваш эталон, и у каждого экрана может быть свой.</p></div>
       <i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i>
     </div>
   </section>
 
-  <section class="chapter senses" data-stop="camera airpods iphone" aria-label="На что смотрит Evenback">
-    <div class="pin"><div class="steps">
-      <div data-step class="is-on"><h3>Камера Mac</h3><p>Она видит, насколько вы близко, не наклонена ли голова и ровно ли стоят плечи.</p></div>
-      <div data-step><h3>AirPods</h3><p>С поддерживаемыми AirPods Evenback измеряет, насколько опущена голова.</p></div>
-      <div data-step><h3>Вид сбоку с iPhone</h3><p>Поставьте его рядом, чтобы заметить выдвинутую голову или круглую спину. <span class="pro">Входит в Pro.</span></p></div>
-    </div></div>
+  <section class="senses">
+    <h2>На что смотрит Evenback</h2>
+    <div class="trio">
+      <figure><img src="img/studio/cam.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><figcaption><h3>Камера Mac</h3><p>Она видит, насколько вы близко, не наклонена ли голова и ровно ли стоят плечи.</p></figcaption></figure>
+      <figure><img src="img/studio/buds.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><figcaption><h3>AirPods</h3><p>С поддерживаемыми AirPods Evenback измеряет, насколько опущена голова.</p></figcaption></figure>
+      <figure><img src="img/studio/phone.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><figcaption><h3>Вид сбоку с iPhone</h3><p>Поставьте его рядом, чтобы заметить выдвинутую голову или круглую спину. <span class="pro">Входит в Pro.</span></p></figcaption></figure>
+    </div>
   </section>
 
-  <section class="breaks" data-stop="breaks">
-    <div>
+  <section class="breaks">
+    <div class="scene" data-seq="stand" data-frames="33" aria-hidden="true"><img src="img/studio/stand-00.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+    <div class="copy">
       <h2>Напоминания для работы сидя и стоя</h2>
       <p class="lede">Для работы сидя и стоя есть отдельные пределы: 45 и 30 минут, если их не менять. Во время звонков, записи и полноэкранного видео Evenback молчит.</p>
       <div class="nudge" data-state="sitting">
@@ -96,24 +103,22 @@
     </div>
   </section>
 
-  <section class="history" data-stop="history">
-    <div><h2>Сегодня и последние семь дней</h2><p class="lede">Сколько вы сегодня сидели прямо, всегда видно в строке меню. Pro добавляет последние семь дней с точностью до часа.</p></div>
+  <section class="history">
+    <div class="scene" aria-hidden="true"><img src="img/studio/wall.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></div>
+    <div class="copy"><h2>Сегодня и последние семь дней</h2><p class="lede">Сколько вы сегодня сидели прямо, всегда видно в строке меню. Pro добавляет последние семь дней с точностью до часа.</p></div>
     <div class="shots">
       <img src="img/ru-stats.png" width="1200" height="1240" loading="lazy" alt="Evenback Pro показывает время с прямой осанкой за последние семь дней">
       <img src="img/ru-menu.png" width="640" height="1082" loading="lazy" alt="Меню Evenback показывает время с прямой осанкой за сегодня">
     </div>
   </section>
 
-  <section class="privacy" data-stop="privacy">
-    <h2>Видео не покидает ваш Mac</h2>
-    <div class="ledger">
-      <div><h3>Никогда не сохраняется</h3><ul><li>Фото и видео</li><li>Исходные данные о движении AirPods</li><li>Сведения о звонках и записях</li></ul></div>
-      <div><h3>Хранится на вашем Mac</h3><ul><li>Настройки и данные калибровки</li><li>Углы из снимков осанки</li><li>Суммарное время за последние дни</li></ul></div>
-    </div>
-    <p><a href="ru-privacy.html">Читать политику конфиденциальности</a></p>
+  <section class="privacy">
+    <div><h2>Видео не покидает ваш Mac</h2><p class="lede"><a href="ru-privacy.html">Читать политику конфиденциальности</a></p></div>
+    <div><h3>Никогда не сохраняется</h3><ul><li>Фото и видео</li><li>Исходные данные о движении AirPods</li><li>Сведения о звонках и записях</li></ul></div>
+    <div><h3>Хранится на вашем Mac</h3><ul><li>Настройки и данные калибровки</li><li>Углы из снимков осанки</li><li>Суммарное время за последние дни</li></ul></div>
   </section>
 
-  <section class="price" id="pricing" data-stop="pricing">
+  <section class="price" id="pricing">
     <h2>Цена</h2>
     <div class="plans">
       <div class="free"><h3>Бесплатно</h3><ul><li>Проверка осанки камерой Mac</li><li>Размытие экрана или уведомления</li><li>Напоминания для работы сидя и стоя</li><li>Поддержка AirPods</li><li>Поза вживую и сводка за день</li></ul></div>
@@ -121,14 +126,15 @@
     </div>
   </section>
 
-  <section class="close" data-stop="close">
-    <div>
+  <section class="close">
+    <div class="scene" aria-hidden="true"><img src="img/studio/close.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></div>
+    <div class="copy">
       <h2>Evenback</h2>
       <p class="lede">Требуется macOS 14 или новее.</p>
       <div class="acts"><span class="btn btn-solid">Скоро в Mac App Store</span></div>
     </div>
   </section>
 </main>
-<footer class="foot"><p>Evenback напоминает об осанке. Это не медицинское изделие, оно не предназначено для диагностики или лечения.</p><a href="ru-support.html">Поддержка</a><a href="ru-privacy.html">Приватность</a></footer>
+<footer class="foot dusk"><p>Evenback напоминает об осанке. Это не медицинское изделие, оно не предназначено для диагностики или лечения.</p><a href="ru-support.html">Поддержка</a><a href="ru-privacy.html">Приватность</a></footer>
 </body>
 </html>

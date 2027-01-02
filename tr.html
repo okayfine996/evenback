@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Evenback: Mac için duruş hatırlatıcısı</title>
 <meta name="description" content="Evenback, Mac menü çubuğunda çalışan bir duruş hatırlatıcısıdır. İyi bir duruşta bir kez kalibre edersiniz. O duruşa dönünce ekran yeniden netleşir. Video Mac’inizden hiç çıkmaz.">
-<meta name="theme-color" content="#0a2fb5">
+<meta name="theme-color" content="#bccde4">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Evenback: Mac için duruş hatırlatıcısı">
 <meta property="og:description" content="Evenback, Mac menü çubuğunda çalışan bir duruş hatırlatıcısıdır. İyi bir duruşta bir kez kalibre edersiniz. O duruşa dönünce ekran yeniden netleşir. Video Mac’inizden hiç çıkmaz.">
@@ -33,12 +33,10 @@
 <link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="preload" href="assets/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="assets/scene.js">
-<script type="application/json" id="screen-copy">["Perşembe için notlar","Taslak neredeyse hazır. Üç şey kaldı:","","Girişi kısalt. Konuya gelmesi çok uzun sürüyor.","İkinci bölümdeki sayıları yeni raporla karşılaştır.","Mina’ya fotoğrafların hazır olup olmadığını sor.","","Öğlene kadar biterse öğleden sonra birlikte okuyup saat beşten önce göndeririz."]</script>
+<script>document.documentElement.classList.add('js')</script>
 <script type="module" src="assets/site.js"></script>
 </head>
 <body>
-<div class="stage" aria-hidden="true"><canvas id="scene"></canvas><canvas id="lines"></canvas></div>
 <nav class="nav">
   <a class="mark" href="tr.html"><img src="img/icon.png" alt="" width="34" height="34">Evenback</a>
   <a class="opt" href="#how">Nasıl çalışır</a>
@@ -48,37 +46,46 @@
   <details class="langs"><summary aria-label="Dil: Türkçe">Türkçe</summary><ul><li><a href="de.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="index.html" lang="en" hreflang="en">English</a></li><li><a href="es.html" lang="es" hreflang="es">Español</a></li><li><a href="fr.html" lang="fr" hreflang="fr">Français</a></li><li><a href="id.html" lang="id" hreflang="id">Indonesia</a></li><li><a href="it.html" lang="it" hreflang="it">Italiano</a></li><li><a href="nl.html" lang="nl" hreflang="nl">Nederlands</a></li><li><a href="pl.html" lang="pl" hreflang="pl">Polski</a></li><li><a href="pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="vi.html" lang="vi" hreflang="vi">Tiếng Việt</a></li><li><a href="tr.html" lang="tr" hreflang="tr" aria-current="true">Türkçe</a></li><li><a href="ru.html" lang="ru" hreflang="ru">Русский</a></li><li><a href="ko.html" lang="ko" hreflang="ko">한국어</a></li><li><a href="ja.html" lang="ja" hreflang="ja">日本語</a></li><li><a href="zh.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="zh-Hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li></ul></details>
 </nav>
 <main>
-  <section class="hero" data-stop="hero">
-    <h1 class="softens">Kambur oturduğunuzda ekran bulanıklaşır</h1>
-    <p class="lede softens">Evenback, Mac menü çubuğunda çalışan bir duruş hatırlatıcısıdır. İyi bir duruşta bir kez kalibre edersiniz. O duruşa dönünce ekran yeniden netleşir.</p>
-    <div class="acts"><span class="btn btn-solid">Yakında Mac App Store’da</span><button class="btn btn-hold" type="button" data-hold data-release="Dikleşmek için bırakın"><span>Kamburlaşmak için basılı tutun</span></button></div>
+  <section class="hero">
+    <div class="scene" data-seq="hero" data-frames="24" aria-hidden="true"><img src="img/studio/hero-00.webp" width="1920" height="1200" alt="" fetchpriority="high" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+    <div class="copy">
+      <h1 class="softens">Kambur oturduğunuzda ekran bulanıklaşır</h1>
+      <p class="lede softens">Evenback, Mac menü çubuğunda çalışan bir duruş hatırlatıcısıdır. İyi bir duruşta bir kez kalibre edersiniz. O duruşa dönünce ekran yeniden netleşir.</p>
+      <div class="acts"><span class="btn btn-solid">Yakında Mac App Store’da</span><button class="btn btn-hold" type="button" data-hold data-release="Dikleşmek için bırakın"><span>Kamburlaşmak için basılı tutun</span></button></div>
+    </div>
   </section>
 
-  <section class="chapter from-right" id="how" data-stop="sharp soft clear" aria-label="Bulanıklık nasıl çalışır">
-    <div class="pin"><div class="steps">
-      <div data-step class="is-on"><h3>Küçük hareketler sayılmaz</h3><p>Sandalyede kıpırdanabilir ya da etrafa bakabilirsiniz, bir şey olmaz.</p></div>
-      <div data-step><h3>Öne eğilince ekran bulanıklaşır</h3><p>Bulanıklık hafif başlar, siz eğildikçe artar.</p></div>
-      <div data-step><h3>Doğrulunca yeniden netleşir</h3><p>Kapatılacak bir pencere yoktur. Bulanıklık istemiyorsanız ayarlardan bildirimlere geçin.</p></div>
-    </div></div>
-  </section>
-
-  <section class="learn" data-stop="learn">
+  <section class="how" id="how" aria-label="Bulanıklık nasıl çalışır">
     <div class="pin">
-      <div><h2>Duruşunuzu kalibre edin</h2><p class="lede">Rahatça oturun, üç saniye kıpırdamayın, sonra ekranın her köşesine bakın. Referansınız budur ve her ekranın kendi referansı olabilir.</p></div>
+      <div class="scene" data-seq="how" data-frames="24" aria-hidden="true"><img src="img/studio/how-00.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+      <div class="steps">
+        <div data-step class="is-on"><h2>Küçük hareketler sayılmaz</h2><p class="lede">Sandalyede kıpırdanabilir ya da etrafa bakabilirsiniz, bir şey olmaz.</p></div>
+        <div data-step><h2>Öne eğilince ekran bulanıklaşır</h2><p class="lede">Bulanıklık hafif başlar, siz eğildikçe artar.</p></div>
+        <div data-step><h2>Doğrulunca yeniden netleşir</h2><p class="lede">Kapatılacak bir pencere yoktur. Bulanıklık istemiyorsanız ayarlardan bildirimlere geçin.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="look">
+    <div class="pin">
+      <div class="scene" data-seq="look" data-frames="33" aria-hidden="true"><img src="img/studio/look-00.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+      <div class="copy"><h2>Duruşunuzu kalibre edin</h2><p class="lede">Rahatça oturun, üç saniye kıpırdamayın, sonra ekranın her köşesine bakın. Referansınız budur ve her ekranın kendi referansı olabilir.</p></div>
       <i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i>
     </div>
   </section>
 
-  <section class="chapter senses" data-stop="camera airpods iphone" aria-label="Evenback neye bakar">
-    <div class="pin"><div class="steps">
-      <div data-step class="is-on"><h3>Mac kamerası</h3><p>Ne kadar yakın olduğunuzu, başınızın eğik olup olmadığını ve omuzlarınızın hizasını görür.</p></div>
-      <div data-step><h3>AirPods</h3><p>Desteklenen AirPods ile Evenback başınızın ne kadar eğildiğini ölçer.</p></div>
-      <div data-step><h3>iPhone yan görünümü</h3><p>Öne çıkan başı ya da kamburluğu fark etmek için yanınıza koyun. <span class="pro">Pro’ya dahildir.</span></p></div>
-    </div></div>
+  <section class="senses">
+    <h2>Evenback neye bakar</h2>
+    <div class="trio">
+      <figure><img src="img/studio/cam.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><figcaption><h3>Mac kamerası</h3><p>Ne kadar yakın olduğunuzu, başınızın eğik olup olmadığını ve omuzlarınızın hizasını görür.</p></figcaption></figure>
+      <figure><img src="img/studio/buds.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><figcaption><h3>AirPods</h3><p>Desteklenen AirPods ile Evenback başınızın ne kadar eğildiğini ölçer.</p></figcaption></figure>
+      <figure><img src="img/studio/phone.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><figcaption><h3>iPhone yan görünümü</h3><p>Öne çıkan başı ya da kamburluğu fark etmek için yanınıza koyun. <span class="pro">Pro’ya dahildir.</span></p></figcaption></figure>
+    </div>
   </section>
 
-  <section class="breaks" data-stop="breaks">
-    <div>
+  <section class="breaks">
+    <div class="scene" data-seq="stand" data-frames="33" aria-hidden="true"><img src="img/studio/stand-00.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+    <div class="copy">
       <h2>Oturma ve ayakta durma hatırlatıcıları</h2>
       <p class="lede">Oturma ve ayakta durma için ayrı süreler vardır. Değiştirmezseniz 45 ve 30 dakikadır. Evenback aramalarda, kayıtlarda ve tam ekran videolarda sessiz kalır.</p>
       <div class="nudge" data-state="sitting">
@@ -96,24 +103,22 @@
     </div>
   </section>
 
-  <section class="history" data-stop="history">
-    <div><h2>Bugün ve son yedi gün</h2><p class="lede">Bugün ne kadar dik oturduğunuz hep menü çubuğundadır. Pro, son yedi günü saat saat gösterir.</p></div>
+  <section class="history">
+    <div class="scene" aria-hidden="true"><img src="img/studio/wall.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></div>
+    <div class="copy"><h2>Bugün ve son yedi gün</h2><p class="lede">Bugün ne kadar dik oturduğunuz hep menü çubuğundadır. Pro, son yedi günü saat saat gösterir.</p></div>
     <div class="shots">
       <img src="img/tr-stats.png" width="1200" height="1240" loading="lazy" alt="Evenback Pro son yedi günün dik oturma süresini gösteriyor">
       <img src="img/tr-menu.png" width="640" height="1048" loading="lazy" alt="Evenback menüsü bugünün dik oturma süresini gösteriyor">
     </div>
   </section>
 
-  <section class="privacy" data-stop="privacy">
-    <h2>Video Mac’inizden hiç çıkmaz</h2>
-    <div class="ledger">
-      <div><h3>Hiç kaydedilmez</h3><ul><li>Fotoğraf ve video</li><li>AirPods’un ham hareket verileri</li><li>Hangi arama veya kaydın sürdüğü</li></ul></div>
-      <div><h3>Mac’inizde saklanır</h3><ul><li>Ayarlar ve kalibrasyon değerleri</li><li>Duruş kayıtlarındaki açılar</li><li>Son günlerin toplam süreleri</li></ul></div>
-    </div>
-    <p><a href="tr-privacy.html">Gizlilik politikasını okuyun</a></p>
+  <section class="privacy">
+    <div><h2>Video Mac’inizden hiç çıkmaz</h2><p class="lede"><a href="tr-privacy.html">Gizlilik politikasını okuyun</a></p></div>
+    <div><h3>Hiç kaydedilmez</h3><ul><li>Fotoğraf ve video</li><li>AirPods’un ham hareket verileri</li><li>Hangi arama veya kaydın sürdüğü</li></ul></div>
+    <div><h3>Mac’inizde saklanır</h3><ul><li>Ayarlar ve kalibrasyon değerleri</li><li>Duruş kayıtlarındaki açılar</li><li>Son günlerin toplam süreleri</li></ul></div>
   </section>
 
-  <section class="price" id="pricing" data-stop="pricing">
+  <section class="price" id="pricing">
     <h2>Fiyat</h2>
     <div class="plans">
       <div class="free"><h3>Ücretsiz</h3><ul><li>Mac kamerasıyla duruş kontrolü</li><li>Ekran bulanıklığı veya bildirim</li><li>Oturma ve ayakta durma hatırlatıcıları</li><li>AirPods desteği</li><li>Canlı duruş ve günün özeti</li></ul></div>
@@ -121,14 +126,15 @@
     </div>
   </section>
 
-  <section class="close" data-stop="close">
-    <div>
+  <section class="close">
+    <div class="scene" aria-hidden="true"><img src="img/studio/close.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></div>
+    <div class="copy">
       <h2>Evenback</h2>
       <p class="lede">macOS 14 veya üstü gerekir.</p>
       <div class="acts"><span class="btn btn-solid">Yakında Mac App Store’da</span></div>
     </div>
   </section>
 </main>
-<footer class="foot"><p>Evenback bir duruş hatırlatıcısıdır. Tıbbi cihaz değildir, tanı koymaz ve tedavi etmez.</p><a href="tr-support.html">Destek</a><a href="tr-privacy.html">Gizlilik</a></footer>
+<footer class="foot dusk"><p>Evenback bir duruş hatırlatıcısıdır. Tıbbi cihaz değildir, tanı koymaz ve tedavi etmez.</p><a href="tr-support.html">Destek</a><a href="tr-privacy.html">Gizlilik</a></footer>
 </body>
 </html>

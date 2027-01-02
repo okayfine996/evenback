@@ -26,7 +26,7 @@ const head = (t, kind, title, desc) => `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${title}</title>
 <meta name="description" content="${plain(desc)}">
-<meta name="theme-color" content="#0a2fb5">
+<meta name="theme-color" content="#bccde4">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${plain(desc)}">
@@ -45,19 +45,21 @@ const follow = `<script>(l=>{if(document.referrer.startsWith(location.origin))re
 const store = t => APP_STORE_URL
   ? `<a class="btn btn-solid" href="${APP_STORE_URL}">${t.get}</a>`
   : `<span class="btn btn-solid">${t.soon}</span>`;
-const steps = list => list.map(([h, p], i) => `<div data-step${i ? '' : ' class="is-on"'}><h3>${h}</h3><p>${p}</p></div>`).join('\n      ');
+// Rendered by render/. The first frame is a plain image; site.js adds the rest.
+const frames = { hero: 24, how: 24, look: 33, stand: 33 };
+const pic = (name, alt = '', eager = false) => `<img src="img/studio/${name}.webp" width="1920" height="1200" alt="${alt}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+const scene = (name, eager) => `<div class="scene" data-seq="${name}" data-frames="${frames[name]}" aria-hidden="true">${pic(name + '-00', '', eager)}<canvas width="1920" height="1200"></canvas></div>`;
+const list = l => `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`;
 
 const page = t => `<!doctype html>
 <html lang="${t.code}">
 <head>
 ${t.code === 'en' ? follow + '\n' : ''}${head(t, '', t.title, `${t.lede} ${t.privacy[0]}${/^(zh|ja)/.test(t.code) ? '。' : '.'}`)}
 <link rel="preload" href="assets/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="assets/scene.js">
-<script type="application/json" id="screen-copy">${JSON.stringify(t.screen)}</script>
+<script>document.documentElement.classList.add('js')</script>
 <script type="module" src="assets/site.js"></script>
 </head>
 <body>
-<div class="stage" aria-hidden="true"><canvas id="scene"></canvas><canvas id="lines"></canvas></div>
 <nav class="nav">
   <a class="mark" href="${file(t.code)}"><img src="img/icon.png" alt="" width="34" height="34">Evenback</a>
   <a class="opt" href="#how">${t.nav.how}</a>
@@ -67,33 +69,42 @@ ${t.code === 'en' ? follow + '\n' : ''}${head(t, '', t.title, `${t.lede} ${t.pri
   ${menu(t, '')}
 </nav>
 <main>
-  <section class="hero" data-stop="hero">
-    <h1 class="softens">${t.h1}</h1>
-    <p class="lede softens">${t.lede}</p>
-    <div class="acts">${store(t)}<button class="btn btn-hold" type="button" data-hold data-release="${t.release}"><span>${t.hold}</span></button></div>
+  <section class="hero">
+    ${scene('hero', true)}
+    <div class="copy">
+      <h1 class="softens">${t.h1}</h1>
+      <p class="lede softens">${t.lede}</p>
+      <div class="acts">${store(t)}<button class="btn btn-hold" type="button" data-hold data-release="${t.release}"><span>${t.hold}</span></button></div>
+    </div>
   </section>
 
-  <section class="chapter from-right" id="how" data-stop="sharp soft clear" aria-label="${t.blurTitle}">
-    <div class="pin"><div class="steps">
-      ${steps(t.blur)}
-    </div></div>
-  </section>
-
-  <section class="learn" data-stop="learn">
+  <section class="how" id="how" aria-label="${t.blurTitle}">
     <div class="pin">
-      <div><h2>${t.learn[0]}</h2><p class="lede">${t.learn[1]}</p></div>
+      ${scene('how')}
+      <div class="steps">
+        ${t.blur.map(([h, p], i) => `<div data-step${i ? '' : ' class="is-on"'}><h2>${h}</h2><p class="lede">${p}</p></div>`).join('\n        ')}
+      </div>
+    </div>
+  </section>
+
+  <section class="look">
+    <div class="pin">
+      ${scene('look')}
+      <div class="copy"><h2>${t.learn[0]}</h2><p class="lede">${t.learn[1]}</p></div>
       <i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i>
     </div>
   </section>
 
-  <section class="chapter senses" data-stop="camera airpods iphone" aria-label="${t.senseTitle}">
-    <div class="pin"><div class="steps">
-      ${steps(t.sense)}
-    </div></div>
+  <section class="senses">
+    <h2>${t.senseTitle}</h2>
+    <div class="trio">
+      ${t.sense.map(([h, p], i) => `<figure>${pic(['cam', 'buds', 'phone'][i])}<figcaption><h3>${h}</h3><p>${p}</p></figcaption></figure>`).join('\n      ')}
+    </div>
   </section>
 
-  <section class="breaks" data-stop="breaks">
-    <div>
+  <section class="breaks">
+    ${scene('stand')}
+    <div class="copy">
       <h2>${t.breaks[0]}</h2>
       <p class="lede">${t.breaks[1]}</p>
       <div class="nudge" data-state="sitting">
@@ -111,39 +122,38 @@ ${t.code === 'en' ? follow + '\n' : ''}${head(t, '', t.title, `${t.lede} ${t.pri
     </div>
   </section>
 
-  <section class="history" data-stop="history">
-    <div><h2>${t.history[0]}</h2><p class="lede">${t.history[1]}</p></div>
+  <section class="history">
+    <div class="scene" aria-hidden="true">${pic('wall')}</div>
+    <div class="copy"><h2>${t.history[0]}</h2><p class="lede">${t.history[1]}</p></div>
     <div class="shots">
       <img src="img/${t.code}-stats.png" ${size(`img/${t.code}-stats.png`)} loading="lazy" alt="${t.altStats}">
       <img src="img/${t.code}-menu.png" ${size(`img/${t.code}-menu.png`)} loading="lazy" alt="${t.altMenu}">
     </div>
   </section>
 
-  <section class="privacy" data-stop="privacy">
-    <h2>${t.privacy[0]}</h2>
-    <div class="ledger">
-      ${[t.never, t.kept].map(([h, l]) => `<div><h3>${h}</h3><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('\n      ')}
-    </div>
-    <p><a href="${file(t.code, 'privacy')}">${t.privacy[1]}</a></p>
+  <section class="privacy">
+    <div><h2>${t.privacy[0]}</h2><p class="lede"><a href="${file(t.code, 'privacy')}">${t.privacy[1]}</a></p></div>
+    ${[t.never, t.kept].map(([h, l]) => `<div><h3>${h}</h3>${list(l)}</div>`).join('\n    ')}
   </section>
 
-  <section class="price" id="pricing" data-stop="pricing">
+  <section class="price" id="pricing">
     <h2>${t.nav.price}</h2>
     <div class="plans">
-      <div class="free"><h3>${t.free[0]}</h3><ul>${t.free[1].map(x => `<li>${x}</li>`).join('')}</ul></div>
+      <div class="free"><h3>${t.free[0]}</h3>${list(t.free[1])}</div>
       <div class="paid"><h3>${t.paid[0]} <small>${t.paid[1]}</small></h3><ul>${t.paid[2].map(([b, x]) => `<li><b>${b}</b>${x}</li>`).join('')}</ul></div>
     </div>
   </section>
 
-  <section class="close" data-stop="close">
-    <div>
+  <section class="close">
+    <div class="scene" aria-hidden="true">${pic('close')}</div>
+    <div class="copy">
       <h2>Evenback</h2>
       <p class="lede">${t.req}</p>
       <div class="acts">${store(t)}</div>
     </div>
   </section>
 </main>
-<footer class="foot"><p>${t.legal}</p><a href="${file(t.code, 'support')}">${t.nav.support}</a><a href="${file(t.code, 'privacy')}">${t.nav.privacy}</a></footer>
+<footer class="foot dusk"><p>${t.legal}</p><a href="${file(t.code, 'support')}">${t.nav.support}</a><a href="${file(t.code, 'privacy')}">${t.nav.privacy}</a></footer>
 </body>
 </html>
 `;

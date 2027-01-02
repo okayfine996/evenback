@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Evenback：Mac の姿勢リマインダー</title>
 <meta name="description" content="Evenback は Mac のメニューバーで動く姿勢リマインダーです。よい姿勢で一度キャリブレーションしておけば、座り直したときに画面が元に戻ります。 映像は Mac の外に出ません。">
-<meta name="theme-color" content="#0a2fb5">
+<meta name="theme-color" content="#bccde4">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Evenback：Mac の姿勢リマインダー">
 <meta property="og:description" content="Evenback は Mac のメニューバーで動く姿勢リマインダーです。よい姿勢で一度キャリブレーションしておけば、座り直したときに画面が元に戻ります。 映像は Mac の外に出ません。">
@@ -33,12 +33,10 @@
 <link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="preload" href="assets/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="assets/scene.js">
-<script type="application/json" id="screen-copy">["木曜日のメモ","原稿はほぼ完成。送る前に残りは 3 つ。","","書き出しを短くする。本題に入るのが遅い。","第 2 部の数字を新しい報告書と照らし合わせる。","写真が使えるかどうか、美奈さんに確認する。","","昼までに終われば、午後に一緒に読み直して、5 時前に送る。"]</script>
+<script>document.documentElement.classList.add('js')</script>
 <script type="module" src="assets/site.js"></script>
 </head>
 <body>
-<div class="stage" aria-hidden="true"><canvas id="scene"></canvas><canvas id="lines"></canvas></div>
 <nav class="nav">
   <a class="mark" href="ja.html"><img src="img/icon.png" alt="" width="34" height="34">Evenback</a>
   <a class="opt" href="#how">仕組み</a>
@@ -48,37 +46,46 @@
   <details class="langs"><summary aria-label="言語: 日本語">日本語</summary><ul><li><a href="de.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="index.html" lang="en" hreflang="en">English</a></li><li><a href="es.html" lang="es" hreflang="es">Español</a></li><li><a href="fr.html" lang="fr" hreflang="fr">Français</a></li><li><a href="id.html" lang="id" hreflang="id">Indonesia</a></li><li><a href="it.html" lang="it" hreflang="it">Italiano</a></li><li><a href="nl.html" lang="nl" hreflang="nl">Nederlands</a></li><li><a href="pl.html" lang="pl" hreflang="pl">Polski</a></li><li><a href="pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="vi.html" lang="vi" hreflang="vi">Tiếng Việt</a></li><li><a href="tr.html" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="ru.html" lang="ru" hreflang="ru">Русский</a></li><li><a href="ko.html" lang="ko" hreflang="ko">한국어</a></li><li><a href="ja.html" lang="ja" hreflang="ja" aria-current="true">日本語</a></li><li><a href="zh.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="zh-Hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li></ul></details>
 </nav>
 <main>
-  <section class="hero" data-stop="hero">
-    <h1 class="softens">姿勢が崩れると<wbr>画面がぼやけます</h1>
-    <p class="lede softens">Evenback は Mac のメニューバーで動く姿勢リマインダーです。よい姿勢で一度キャリブレーションしておけば、座り直したときに画面が元に戻ります。</p>
-    <div class="acts"><span class="btn btn-solid">Mac App Store で近日公開</span><button class="btn btn-hold" type="button" data-hold data-release="離すとまっすぐに"><span>長押しで猫背に</span></button></div>
+  <section class="hero">
+    <div class="scene" data-seq="hero" data-frames="24" aria-hidden="true"><img src="img/studio/hero-00.webp" width="1920" height="1200" alt="" fetchpriority="high" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+    <div class="copy">
+      <h1 class="softens">姿勢が崩れると<wbr>画面がぼやけます</h1>
+      <p class="lede softens">Evenback は Mac のメニューバーで動く姿勢リマインダーです。よい姿勢で一度キャリブレーションしておけば、座り直したときに画面が元に戻ります。</p>
+      <div class="acts"><span class="btn btn-solid">Mac App Store で近日公開</span><button class="btn btn-hold" type="button" data-hold data-release="離すとまっすぐに"><span>長押しで猫背に</span></button></div>
+    </div>
   </section>
 
-  <section class="chapter from-right" id="how" data-stop="sharp soft clear" aria-label="画面がぼける仕組み">
-    <div class="pin"><div class="steps">
-      <div data-step class="is-on"><h3>小さな動きには<wbr>反応しません</h3><p>座り直したり、周りを見回したりしても、画面は変わりません。</p></div>
-      <div data-step><h3>前のめりになると<wbr>ぼやけます</h3><p>最初はわずかで、前に出るほど強くなります。</p></div>
-      <div data-step><h3>座り直すと<wbr>元に戻ります</h3><p>閉じるウインドウはありません。ぼかしが苦手なら、設定で通知だけに変えられます。</p></div>
-    </div></div>
-  </section>
-
-  <section class="learn" data-stop="learn">
+  <section class="how" id="how" aria-label="画面がぼける仕組み">
     <div class="pin">
-      <div><h2>姿勢の<wbr>キャリブレーション</h2><p class="lede">楽な姿勢で座って 3 秒間じっとし、画面の四隅を順に見ます。それがあなたの基準です。ディスプレイごとに設定できます。</p></div>
+      <div class="scene" data-seq="how" data-frames="24" aria-hidden="true"><img src="img/studio/how-00.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+      <div class="steps">
+        <div data-step class="is-on"><h2>小さな動きには<wbr>反応しません</h2><p class="lede">座り直したり、周りを見回したりしても、画面は変わりません。</p></div>
+        <div data-step><h2>前のめりになると<wbr>ぼやけます</h2><p class="lede">最初はわずかで、前に出るほど強くなります。</p></div>
+        <div data-step><h2>座り直すと<wbr>元に戻ります</h2><p class="lede">閉じるウインドウはありません。ぼかしが苦手なら、設定で通知だけに変えられます。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="look">
+    <div class="pin">
+      <div class="scene" data-seq="look" data-frames="33" aria-hidden="true"><img src="img/studio/look-00.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+      <div class="copy"><h2>姿勢の<wbr>キャリブレーション</h2><p class="lede">楽な姿勢で座って 3 秒間じっとし、画面の四隅を順に見ます。それがあなたの基準です。ディスプレイごとに設定できます。</p></div>
       <i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i>
     </div>
   </section>
 
-  <section class="chapter senses" data-stop="camera airpods iphone" aria-label="Evenback が見ているもの">
-    <div class="pin"><div class="steps">
-      <div data-step class="is-on"><h3>Mac のカメラ</h3><p>画面との近さ、頭の傾き、両肩の高さがわかります。</p></div>
-      <div data-step><h3>AirPods</h3><p>対応する AirPods をつけると、頭がどれだけ下がっているかを測れます。</p></div>
-      <div data-step><h3>iPhone の側面映像</h3><p>隣に立てておくと、頭の突き出しや猫背に気づけます。<span class="pro">Pro に含まれます。</span></p></div>
-    </div></div>
+  <section class="senses">
+    <h2>Evenback が見ているもの</h2>
+    <div class="trio">
+      <figure><img src="img/studio/cam.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><figcaption><h3>Mac のカメラ</h3><p>画面との近さ、頭の傾き、両肩の高さがわかります。</p></figcaption></figure>
+      <figure><img src="img/studio/buds.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><figcaption><h3>AirPods</h3><p>対応する AirPods をつけると、頭がどれだけ下がっているかを測れます。</p></figcaption></figure>
+      <figure><img src="img/studio/phone.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><figcaption><h3>iPhone の側面映像</h3><p>隣に立てておくと、頭の突き出しや猫背に気づけます。<span class="pro">Pro に含まれます。</span></p></figcaption></figure>
+    </div>
   </section>
 
-  <section class="breaks" data-stop="breaks">
-    <div>
+  <section class="breaks">
+    <div class="scene" data-seq="stand" data-frames="33" aria-hidden="true"><img src="img/studio/stand-00.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"><canvas width="1920" height="1200"></canvas></div>
+    <div class="copy">
       <h2>座りすぎ、立ちすぎのお知らせ</h2>
       <p class="lede">座り続けと立ち続けは別々にお知らせします。最初の設定は 45 分と 30 分で、変更できます。通話中、収録中、フルスクリーンのビデオ再生中は静かにしています。</p>
       <div class="nudge" data-state="sitting">
@@ -96,24 +103,22 @@
     </div>
   </section>
 
-  <section class="history" data-stop="history">
-    <div><h2>今日と過去 7 日間</h2><p class="lede">今日よい姿勢でいた時間は、いつでもメニューバーで見られます。Pro なら過去 7 日間を 1 時間ごとに振り返れます。</p></div>
+  <section class="history">
+    <div class="scene" aria-hidden="true"><img src="img/studio/wall.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></div>
+    <div class="copy"><h2>今日と過去 7 日間</h2><p class="lede">今日よい姿勢でいた時間は、いつでもメニューバーで見られます。Pro なら過去 7 日間を 1 時間ごとに振り返れます。</p></div>
     <div class="shots">
       <img src="img/ja-stats.png" width="1200" height="1240" loading="lazy" alt="過去 7 日間のよい姿勢の時間を示す Evenback Pro">
       <img src="img/ja-menu.png" width="640" height="1048" loading="lazy" alt="今日のよい姿勢の時間を示す Evenback のメニュー">
     </div>
   </section>
 
-  <section class="privacy" data-stop="privacy">
-    <h2>映像は Mac の<wbr>外に出ません</h2>
-    <div class="ledger">
-      <div><h3>保存しないもの</h3><ul><li>写真とビデオ</li><li>AirPods の動きの生データ</li><li>通話や収録の記録</li></ul></div>
-      <div><h3>Mac に残るもの</h3><ul><li>設定とキャリブレーションの値</li><li>姿勢スナップショットの角度</li><li>ここ数日の合計時間</li></ul></div>
-    </div>
-    <p><a href="ja-privacy.html">プライバシーポリシーを読む</a></p>
+  <section class="privacy">
+    <div><h2>映像は Mac の<wbr>外に出ません</h2><p class="lede"><a href="ja-privacy.html">プライバシーポリシーを読む</a></p></div>
+    <div><h3>保存しないもの</h3><ul><li>写真とビデオ</li><li>AirPods の動きの生データ</li><li>通話や収録の記録</li></ul></div>
+    <div><h3>Mac に残るもの</h3><ul><li>設定とキャリブレーションの値</li><li>姿勢スナップショットの角度</li><li>ここ数日の合計時間</li></ul></div>
   </section>
 
-  <section class="price" id="pricing" data-stop="pricing">
+  <section class="price" id="pricing">
     <h2>価格</h2>
     <div class="plans">
       <div class="free"><h3>無料</h3><ul><li>Mac のカメラで姿勢をチェック</li><li>画面のぼかし、または通知のみ</li><li>座りすぎ、立ちすぎのお知らせ</li><li>AirPods に対応</li><li>ライブ姿勢と今日のまとめ</li></ul></div>
@@ -121,14 +126,15 @@
     </div>
   </section>
 
-  <section class="close" data-stop="close">
-    <div>
+  <section class="close">
+    <div class="scene" aria-hidden="true"><img src="img/studio/close.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></div>
+    <div class="copy">
       <h2>Evenback</h2>
       <p class="lede">macOS 14 以降が必要です。</p>
       <div class="acts"><span class="btn btn-solid">Mac App Store で近日公開</span></div>
     </div>
   </section>
 </main>
-<footer class="foot"><p>Evenback は姿勢のリマインダーです。医療機器ではなく、診断や治療を目的としたものではありません。</p><a href="ja-support.html">サポート</a><a href="ja-privacy.html">プライバシー</a></footer>
+<footer class="foot dusk"><p>Evenback は姿勢のリマインダーです。医療機器ではなく、診断や治療を目的としたものではありません。</p><a href="ja-support.html">サポート</a><a href="ja-privacy.html">プライバシー</a></footer>
 </body>
 </html>
