@@ -1,6 +1,112 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Evenback: posture reminders for Mac</title><meta name="description" content="A Mac menu bar app that notices when you slouch and blurs the screen until you sit up. Video stays on your Mac."><meta property="og:title" content="Evenback: posture reminders for Mac"><meta property="og:description" content="A Mac menu bar app that notices when you slouch and blurs the screen until you sit up. Video stays on your Mac."><meta property="og:image" content="https://okayfine996.github.io/evenback/img/og.png"><link rel="icon" href="img/icon.png"><link rel="stylesheet" href="style.css"></head><body><nav><b><img src="img/icon.png" alt="">Evenback</b><a href="index.html">Home</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="zh.html">中文</a></nav><main>
-<section class="hero"><div><h1>Your Mac notices when you slouch</h1><p>Evenback lives in your menu bar. It learns your own good posture, then gently blurs the screen when you drift from it. Sit up and it clears.</p><p><span class="soon">Coming to the Mac App Store</span></p><p>Requires macOS 14 or later.</p></div><img class="s" src="img/en-menu.png" alt="Evenback menu showing today's upright time"></section>
-<section class="row"><div><h2>Hard to ignore, easy to fix</h2><p>The further you drift, the stronger the blur. If you'd rather keep a clear screen, switch to notifications.</p></div><img src="img/en-blur.png" alt="A blurred screen with a prompt to sit up"></section>
-<section class="row"><div><h2>Sitting and standing limits</h2><p>Get a nudge after 45 minutes of sitting or 30 of standing, or choose your own times. It waits during calls, screen recordings and full-screen video.</p></div><img src="img/en-card.png" alt="Reminder after sitting for 45 minutes"></section>
-<section class="row"><div><h2>Just your Mac is enough</h2><p>The Mac camera does the work. AirPods can add head movement, and with Pro an iPhone placed beside you can see your profile.</p></div><img src="img/en-stats.png" alt="Seven days of posture history"></section>
-<h2>Free and Pro</h2><table><tr><th>Free</th><td>Posture checks, screen blur, notifications, sitting and standing reminders, AirPods support, live pose, today's summary</td></tr><tr><th>Pro, one payment</th><td>iPhone side view, guided stretches, posture snapshots with PDF report, 7-day stats</td></tr></table></main><footer>Evenback is a posture reminder. It is not a medical device and does not diagnose or treat any condition.</footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Evenback: posture reminders for Mac</title>
+<meta name="description" content="A Mac menu bar app that learns your good posture and softly blurs the screen when you drift from it. Video stays on your Mac.">
+<meta name="theme-color" content="#0a2fb5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Evenback: posture reminders for Mac">
+<meta property="og:description" content="A Mac menu bar app that learns your good posture and softly blurs the screen when you drift from it. Video stays on your Mac.">
+<meta property="og:url" content="https://okayfine996.github.io/evenback/">
+<meta property="og:image" content="https://okayfine996.github.io/evenback/img/og-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://okayfine996.github.io/evenback/">
+<link rel="alternate" hreflang="en" href="https://okayfine996.github.io/evenback/">
+<link rel="alternate" hreflang="zh-Hans" href="https://okayfine996.github.io/evenback/zh.html">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="assets/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="assets/scene.js">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/json" id="screen-copy">["Notes for Thursday","The draft is nearly there. Three things are left before","we can send it out:","","Shorten the opening. It takes too long to reach the point.","Check the figures in section two against the new report.","Ask Mina whether the photos are ready to use.","","If all of that is done by lunch, we can read it through","together in the afternoon and send it before five."]</script>
+<script type="module" src="assets/site.js"></script>
+</head>
+<body>
+<div class="stage" aria-hidden="true"><canvas id="scene"></canvas><canvas id="lines"></canvas></div>
+<nav class="nav">
+  <a class="mark" href="index.html"><img src="img/icon.png" alt="" width="34" height="34">Evenback</a>
+  <a class="opt" href="#how">How it works</a>
+  <a class="opt" href="#pricing">Pricing</a>
+  <a class="opt" href="privacy.html">Privacy</a>
+  <a href="support.html">Support</a>
+  <a href="zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+</nav>
+<main>
+  <section class="hero" data-stop="hero">
+    <h1 class="softens">Sit up, and the screen clears.</h1>
+    <p class="lede softens">Evenback is a Mac menu bar app. It learns your good posture, then softly blurs the display when you drift from it.</p>
+    <div class="acts"><span class="btn btn-solid">Coming to the Mac App Store</span><button class="btn btn-hold" type="button" data-hold data-release="Let go to sit up"><span>Hold to slouch</span></button></div>
+  </section>
+
+  <section class="chapter from-right" id="how" data-stop="sharp soft clear" aria-label="How the blur works">
+    <div class="pin"><div class="steps">
+      <div data-step class="is-on"><h3>Small movements are fine</h3><p>Breathe, shift your weight, glance around. The screen stays sharp.</p></div>
+      <div data-step><h3>Lean in, and it softens</h3><p>The blur follows your posture. The further you drift, the stronger it gets.</p></div>
+      <div data-step><h3>Sit back, and it’s gone</h3><p>Nothing to dismiss and nothing to click. If you’d rather keep a clear screen, choose notifications instead.</p></div>
+    </div></div>
+  </section>
+
+  <section class="learn" data-stop="learn">
+    <div class="pin">
+      <div><h2>It learns how you sit</h2><p class="lede">Get comfortable, hold still for three seconds, then look at each corner of the screen. That’s your reference, and every display can have its own.</p></div>
+      <i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i>
+    </div>
+  </section>
+
+  <section class="chapter" data-stop="camera airpods iphone" aria-label="What Evenback looks at">
+    <div class="pin"><div class="steps">
+      <div data-step class="is-on"><h3>Your Mac’s camera is enough</h3><p>It sees how close you are, whether your head tilts and if your shoulders are level.</p></div>
+      <div data-step><h3>AirPods add head angle</h3><p>Wear supported AirPods and Evenback can measure how far your head is tipped.</p></div>
+      <div data-step><h3>An iPhone sees your side</h3><p>Stand one next to you to catch a forward head or a rounded back. <span class="pro">Included in Pro.</span></p></div>
+    </div></div>
+  </section>
+
+  <section class="breaks" data-stop="breaks">
+    <div>
+      <h2>Get up now and then</h2>
+      <p class="lede">Sitting and standing have separate limits, 45 and 30 minutes unless you change them. Evenback stays quiet during calls, recordings and full-screen video.</p>
+      <div class="nudge" data-state="sitting">
+        <div aria-live="polite">
+          <div data-when="sitting"><strong>You’ve been sitting for 45 minutes</strong><p>Stand up and move around for 2 minutes.</p></div>
+          <div data-when="standing" hidden><strong>You’re standing</strong><p>The next reminder comes after 30 minutes.</p></div>
+          <div data-when="stretch" hidden><strong>Arms overhead</strong><p>Reach up, hold, then lower slowly.</p></div>
+        </div>
+        <div class="row">
+          <button type="button" data-choose="sitting" data-when="standing stretch" hidden>I’m sitting</button>
+          <button type="button" data-choose="standing" data-when="sitting stretch">I’m standing</button>
+          <button type="button" class="go" data-choose="stretch" data-when="sitting standing">Stretch</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="history" data-stop="history">
+    <div><h2>See when you drift</h2><p class="lede">Today’s upright time is always in the menu bar. Pro adds seven days of history, down to the hour.</p></div>
+    <div class="shots">
+      <img src="img/en-stats.png" width="1258" height="1300" loading="lazy" alt="Evenback Pro showing upright time for the last seven days">
+      <img src="img/en-menu.png" width="794" height="1300" loading="lazy" alt="The Evenback menu showing today’s upright time">
+    </div>
+  </section>
+
+  <section class="privacy" data-stop="privacy">
+    <div><h2>The video never leaves your Mac</h2><p class="lede">Each frame is analyzed in memory and thrown away. Nothing is saved or uploaded, and there’s no account. Only numbers such as angles and times are kept.</p><p class="lede"><a href="privacy.html">Read the privacy policy</a></p></div>
+  </section>
+
+  <section class="price" id="pricing" data-stop="pricing">
+    <h2>Free to use, and Pro is one payment</h2>
+    <div class="plans">
+      <div class="free"><h3>Free</h3><ul><li>Posture checks with your Mac’s camera</li><li>Screen blur or notifications</li><li>Sitting and standing reminders</li><li>AirPods support</li><li>Live pose and today’s summary</li></ul></div>
+      <div class="paid"><h3>Pro <small>$7.99 once</small></h3><ul><li><b>iPhone side view</b>See your profile while you work.</li><li><b>Guided stretches</b>Full-screen, with a voice to follow.</li><li><b>Posture snapshots</b>Compare over time, or save a PDF report.</li><li><b>7-day history</b>By day and by hour.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="close" data-stop="close">
+    <h2>Work as usual, sitting a little better</h2>
+    <div class="acts"><span class="btn btn-solid">Coming to the Mac App Store</span></div>
+    <p class="lede">Requires macOS 14 or later.</p>
+  </section>
+</main>
+<footer class="foot"><p>Evenback is a posture reminder. It is not a medical device and does not diagnose or treat any condition.</p><a href="support.html">Support</a><a href="privacy.html">Privacy</a></footer>
+</body>
+</html>
