@@ -23,7 +23,7 @@ export default {
   history: ['Bugün ve son 30 gün', 'Bugün ne kadar dik oturduğunuz hep menü çubuğundadır. Pro 1, 7 veya 30 günü ve duruşunuzu en çok neyin bozduğunu gösterir.'],
   altStats: 'Evenback Pro yedi günün dik oturma süresini ve duruşu bozan nedenleri gösteriyor', altMenu: 'Evenback menüsü bugünün dik oturma süresini gösteriyor',
   privacy: ['Video Mac’inizden hiç çıkmaz', 'Gizlilik politikasını okuyun'],
-  kept: ['Mac’inizde saklanır', ['Ayarlar ve kalibrasyon değerleri', 'Duruş kayıtlarındaki açılar', 'Son günlerin toplam süreleri']],
+  kept: ['Mac’inizde saklanır', ['Ayarlar ve kalibrasyon değerleri', 'Duruş kayıtlarındaki açılar', 'Duruş istatistikleri, eşitleme açıksa kendi iCloud’unuzda da']],
   never: ['Hiç kaydedilmez', ['Fotoğraf ve video', 'AirPods’un ham hareket verileri', 'Hangi arama veya kaydın sürdüğü']],
   free: ['Ücretsiz', ['Mac kamerasıyla duruş kontrolü', 'Ekran bulanıklığı veya bildirim', 'Oturma ve ayakta durma hatırlatıcıları', 'AirPods desteği', 'Canlı duruş ve günün özeti']],
   paid: ['Pro', 'Tek seferlik 7,99 $', [['iPhone yan görünümü', 'Çalışırken kendinizi yandan görün.'], ['Esneme molası', 'Tam ekran, sesli yönlendirmeyle.'], ['Duruş kayıtları', 'Karşılaştırın veya PDF raporu kaydedin.'], ['Duruş istatistikleri', '1, 7 veya 30 gün ve duruşunuzu bozanlar.']]],
@@ -37,10 +37,11 @@ export default {
     ['İadeler', 'İadeleri Apple yönetir: [[R]].'],
     ['Hâlâ çözülmedi mi?', '[[I|GitHub’da bir kayıt açın]]. Kayıtlar herkese açıktır, kişisel bilgi yazmayın.'],
   ]],
-  policy: ['Gizlilik politikası', 'Evenback’in kamera ve hareket verileriyle ne yaptığı.', 'Yürürlük tarihi: 1 Ocak 2027', 'Evenback hiçbir veri toplamaz. Hesap, reklam, analiz veya izleyici yoktur. Geliştirici, siz veya uygulamayı nasıl kullandığınız hakkında hiçbir şey almaz.', [
+  policy: ['Gizlilik politikası', 'Evenback’in kamera ve hareket verileriyle ne yaptığı.', 'Yürürlük tarihi: 2 Ocak 2027', 'Evenback hiçbir veri toplamaz. Hesap, reklam, analiz veya izleyici yoktur. Geliştirici, siz veya uygulamayı nasıl kullandığınız hakkında hiçbir şey almaz.', [
     ['Kamera', 'Mac’inizin ve yan görünümü açarsanız iPhone’unuzun videosu, Apple’ın Vision teknolojisiyle Mac’inizin belleğinde analiz edilir. Kareler hemen ardından silinir. Fotoğraf ve videolar asla kaydedilmez veya yüklenmez.'],
     ['AirPods', 'İzin verirseniz desteklenen AirPods’tan gelen baş hareketleri, başınızın açısını belirlemek için Mac’inizde kullanılır. Ham hareket verisi kaydedilmez.'],
-    ['Mac’inizde saklananlar', 'Ayarlarınız, kalibrasyon değerleri, duruş kayıtlarındaki açı gibi ölçümler ve son günlerin toplam süreleri. Bunlar görüntü değil sayıdır ve uygulamanın kendi alanında kalır. Uygulama verilerini silerseniz onlar da silinir. PDF raporları yalnızca seçtiğiniz yere kaydedilir.'],
+    ['Mac’inizde saklananlar', 'Ayarlarınız, kalibrasyon değerleri, duruş kayıtlarındaki açı gibi ölçümler ve günlük duruş istatistikleri: dik ve bozuk duruş süreleri, sorunun türü, hatırlatmalar, molalar ve esnemeler. Bunların hiçbiri görüntü değildir. Uygulamanın kendi alanında saklanır ve uygulama verilerini silerseniz bu Mac’ten silinir. PDF raporları yalnızca seçtiğiniz yere kaydedilir.'],
+    ['iCloud eşitleme', 'iCloud kullanıyorsanız duruş istatistikleriniz ve bu Mac’in adı, Mac’lerinizin istatistiklerini birlikte görebilmeniz için özel iCloud alanınızda da saklanır. Geliştirici bunları göremez. Apple, iCloud verilerini kendi gizlilik politikasına göre işler. Eşitleme başlangıçta açıktır. Ayarlar’da Genel bölümünden kapatabilirsiniz; iCloud’da bulunan istatistikler korunur. Bunları silmek için eşitleme açıkken aynı yerdeki “Tüm istatistikleri sil” seçeneğini kullanın. İstatistikler bu Mac’ten, iCloud’dan ve eşitlenen diğer Mac’lerinizden silinir. Yalnızca uygulamayı silmek iCloud’daki kopyayı kaldırmaz.'],
     ['Aramalar ve kayıtlar', 'Sizi bölmemek için Evenback, bir uygulamanın arama yapıp yapmadığını, kayıt alıp almadığını veya tam ekran video oynatıp oynatmadığını Mac’inizde kontrol eder. Bu bilgi kaydedilmez.'],
     ['Satın alımlar', 'Evenback Pro, App Store üzerinden Apple tarafından satılır. Ödemeyi Apple kendi gizlilik politikasına göre işler. Uygulama yalnızca Pro’nun açık olup olmadığını bilir.'],
     ['Bu site ve destek', 'Bu site GitHub Pages’te barındırılır, destek istekleri herkese açık olan GitHub Issues üzerinden alınır. İkisi için de GitHub’ın gizlilik politikası geçerlidir.'],

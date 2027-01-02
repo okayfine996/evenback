@@ -28,7 +28,7 @@ export default {
   history: ['Today and the last 30 days', 'Today’s upright time is always in the menu bar. Pro shows 1, 7 or 30 days at a time and what pulls you off posture most.'],
   altStats: 'Evenback Pro showing upright time for seven days and the most common posture problems', altMenu: 'The Evenback menu showing today’s upright time',
   privacy: ['The video never leaves your Mac', 'Read the privacy policy'],
-  kept: ['Kept on your Mac', ['Settings and calibration values', 'Angles from posture snapshots', 'Time totals for the last days']],
+  kept: ['Kept on your Mac', ['Settings and calibration values', 'Angles from posture snapshots', 'Posture stats, and a copy in your own iCloud if you sync']],
   never: ['Never saved', ['Photos or video', 'Raw AirPods movement', 'Which calls or recordings were running']],
   free: ['Free', ['Posture checks with your Mac’s camera', 'Screen blur or notifications', 'Sitting and standing reminders', 'AirPods support', 'Live pose and today’s summary']],
   paid: ['Pro', '$7.99 once', [['iPhone side view', 'See your profile while you work.'], ['Stretch break', 'Full-screen, with a voice to follow.'], ['Posture snapshots', 'Compare over time, or save a PDF report.'], ['Posture stats', '1, 7 or 30 days, and what pulls you off posture.']]],
@@ -42,10 +42,11 @@ export default {
     ["Refunds", "Apple handles refunds at [[R]]."],
     ["Still stuck?", "[[I|Open an issue on GitHub]]. Issues are public, so leave out personal details."],
   ]],
-  policy: ["Privacy policy", "What Evenback does with camera and motion data.", "Effective January 1, 2027", "Evenback does not collect any data. There are no accounts, ads, analytics or trackers, and the developer receives nothing about you or how you use the app.", [
+  policy: ["Privacy policy", "What Evenback does with camera and motion data.", "Effective January 2, 2027", "Evenback does not collect any data. There are no accounts, ads, analytics or trackers, and the developer receives nothing about you or how you use the app.", [
     ["Camera", "Video from your Mac, and from your iPhone if you turn on side view, is analyzed in memory on your Mac using Apple's Vision framework. Frames are discarded right after. Photos and video are never saved or uploaded."],
     ["AirPods", "If you allow it, head movement from supported AirPods is used on your Mac to judge your head angle. The raw movement is not saved."],
-    ["What is stored on your Mac", "Your settings, calibration values, posture snapshot measurements such as angles, and time totals for the last days. These are numbers, not images, and stay in the app's own storage. Deleting the app's data removes them. PDF reports are saved only where you choose."],
+    ["What is stored on your Mac", 'Your settings, calibration values, posture snapshot measurements such as angles, and daily posture stats: time upright and off posture, what the problem was, reminders, breaks and stretches. There are no images in it. It is kept in the app’s own storage, and deleting the app’s data removes it from this Mac. PDF reports are saved only where you choose.'],
+    ['iCloud sync', 'If you use iCloud, your posture stats and the name of this Mac are also stored in your private iCloud storage, so that your Macs can show their stats together. The developer cannot see them. Apple handles iCloud data under its own privacy policy. Sync is on by default, and you can turn it off in Settings, General. Stats already in iCloud are then kept. To remove them, choose Delete all stats in the same place while sync is on. This deletes your stats from this Mac, from iCloud and from your other Macs that sync. Deleting the app does not remove the copy in iCloud.'],
     ["Calls and recordings", "To avoid interrupting you, Evenback checks on your Mac whether an app is in a call, recording or playing full screen video. This is not recorded."],
     ["Purchases", "Evenback Pro is sold by Apple through the App Store. Apple handles payment under its own privacy policy. The app only learns whether Pro is unlocked."],
     ["This website and support", "This site is hosted by GitHub Pages, and support requests go through GitHub Issues, which are public. GitHub's privacy policy applies to both."],

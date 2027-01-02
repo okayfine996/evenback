@@ -23,7 +23,7 @@ export default {
   history: ['Dziś i ostatnie 30 dni', 'Dzisiejszy czas prostej postawy jest zawsze na pasku menu. Pro pokazuje 1, 7 lub 30 dni i to, co najbardziej psuje twoją postawę.'],
   altStats: 'Evenback Pro pokazuje czas prostej postawy z siedmiu dni i najczęstsze problemy z postawą', altMenu: 'Menu Evenback pokazuje dzisiejszy czas prostej postawy',
   privacy: ['Wideo nigdy nie opuszcza twojego Maca', 'Przeczytaj politykę prywatności'],
-  kept: ['Zostaje na twoim Macu', ['Ustawienia i wartości kalibracji', 'Kąty z ujęć postawy', 'Łączne czasy z ostatnich dni']],
+  kept: ['Zostaje na twoim Macu', ['Ustawienia i wartości kalibracji', 'Kąty z ujęć postawy', 'Statystyki postawy, a przy synchronizacji także w twoim iCloud']],
   never: ['Nigdy nie jest zapisywane', ['Zdjęcia i wideo', 'Surowe dane o ruchu z AirPods', 'Trwające rozmowy i nagrania']],
   free: ['Za darmo', ['Sprawdzanie postawy kamerą Maca', 'Rozmycie ekranu lub powiadomienia', 'Przypomnienia o siedzeniu i staniu', 'Obsługa AirPods', 'Postawa na żywo i podsumowanie dnia']],
   paid: ['Pro', '7,99 USD, jednorazowo', [['Widok z boku z iPhone’a', 'Zobacz swój profil podczas pracy.'], ['Przerwa na rozciąganie', 'Na pełnym ekranie, z prowadzeniem głosowym.'], ['Ujęcia postawy', 'Porównuj je lub zapisz raport PDF.'], ['Statystyki postawy', '1, 7 lub 30 dni oraz to, co psuje twoją postawę.']]],
@@ -37,10 +37,11 @@ export default {
     ['Zwroty', 'Zwroty obsługuje Apple na stronie [[R]].'],
     ['Nadal nie działa?', '[[I|Zgłoś problem na GitHubie]]. Zgłoszenia są publiczne, więc nie podawaj danych osobowych.'],
   ]],
-  policy: ['Polityka prywatności', 'Co Evenback robi z danymi z kamery i o ruchu.', 'Obowiązuje od 1 stycznia 2027', 'Evenback nie zbiera żadnych danych. Nie ma kont, reklam, analityki ani śledzenia, a twórca nie otrzymuje żadnych informacji o tobie ani o tym, jak używasz aplikacji.', [
+  policy: ['Polityka prywatności', 'Co Evenback robi z danymi z kamery i o ruchu.', 'Obowiązuje od 2 stycznia 2027', 'Evenback nie zbiera żadnych danych. Nie ma kont, reklam, analityki ani śledzenia, a twórca nie otrzymuje żadnych informacji o tobie ani o tym, jak używasz aplikacji.', [
     ['Kamera', 'Wideo z Maca oraz z iPhone’a, jeśli włączysz widok z boku, jest analizowane w pamięci twojego Maca przy użyciu technologii Vision firmy Apple. Klatki są od razu usuwane. Zdjęcia i wideo nigdy nie są zapisywane ani wysyłane.'],
     ['AirPods', 'Jeśli na to pozwolisz, ruchy głowy z obsługiwanych AirPods służą na twoim Macu do określenia kąta głowy. Surowe dane o ruchu nie są zapisywane.'],
-    ['Co jest przechowywane na twoim Macu', 'Twoje ustawienia, wartości kalibracji, pomiary z ujęć postawy, na przykład kąty, oraz sumy czasu z ostatnich dni. To liczby, nie obrazy, i pozostają w pamięci aplikacji. Usunięcie danych aplikacji je kasuje. Raporty PDF są zapisywane tylko tam, gdzie wskażesz.'],
+    ['Co jest przechowywane na twoim Macu', 'Twoje ustawienia, wartości kalibracji, pomiary z ujęć postawy, na przykład kąty, oraz codzienne statystyki postawy: czas w prostej i nieprawidłowej pozycji, rodzaj problemu, przypomnienia, przerwy i rozciąganie. Nie ma tam obrazów. Wszystko pozostaje w pamięci aplikacji, a usunięcie danych aplikacji kasuje je z tego Maca. Raporty PDF są zapisywane tylko tam, gdzie wskażesz.'],
+    ['Synchronizacja z iCloud', 'Jeśli używasz iCloud, statystyki postawy i nazwa tego Maca są też zapisywane w twojej prywatnej przestrzeni iCloud, aby można było zobaczyć razem statystyki z kilku Maców. Deweloper ich nie widzi. Apple przetwarza dane iCloud zgodnie z własną polityką prywatności. Synchronizacja jest domyślnie włączona. Możesz ją wyłączyć w Ustawieniach, w sekcji Ogólne. Statystyki, które są już w iCloud, wtedy pozostaną. Aby je usunąć, przy włączonej synchronizacji wybierz w tym samym miejscu „Usuń wszystkie statystyki”. Znikną z tego Maca, z iCloud i z pozostałych synchronizowanych Maców. Samo usunięcie aplikacji nie kasuje kopii w iCloud.'],
     ['Rozmowy i nagrania', 'Aby ci nie przeszkadzać, Evenback sprawdza na twoim Macu, czy jakaś aplikacja prowadzi rozmowę, nagrywa lub odtwarza wideo na pełnym ekranie. Nie jest to zapisywane.'],
     ['Zakupy', 'Evenback Pro sprzedaje Apple w App Store. Apple obsługuje płatność zgodnie z własną polityką prywatności. Aplikacja wie tylko, czy Pro jest odblokowane.'],
     ['Ta strona i wsparcie', 'Strona działa w GitHub Pages, a zgłoszenia trafiają do GitHub Issues, które są publiczne. W obu przypadkach obowiązuje polityka prywatności GitHuba.'],

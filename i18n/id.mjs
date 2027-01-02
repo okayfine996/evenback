@@ -23,7 +23,7 @@ export default {
   history: ['Hari ini dan 30 hari terakhir', 'Waktu tegak hari ini selalu ada di bar menu. Pro menampilkan 1, 7, atau 30 hari dan penyebab utama postur Anda bergeser.'],
   altStats: 'Evenback Pro menampilkan waktu tegak selama tujuh hari dan penyebab postur bergeser', altMenu: 'Menu Evenback menampilkan waktu tegak hari ini',
   privacy: ['Video tidak pernah meninggalkan Mac Anda', 'Baca kebijakan privasi'],
-  kept: ['Disimpan di Mac Anda', ['Pengaturan dan nilai kalibrasi', 'Sudut dari foto postur', 'Total waktu beberapa hari terakhir']],
+  kept: ['Disimpan di Mac Anda', ['Pengaturan dan nilai kalibrasi', 'Sudut dari foto postur', 'Statistik postur, juga di iCloud Anda sendiri jika disinkronkan']],
   never: ['Tidak pernah disimpan', ['Foto atau video', 'Data gerakan mentah AirPods', 'Panggilan atau perekaman yang sedang berjalan']],
   free: ['Gratis', ['Pemeriksaan postur dengan kamera Mac', 'Buram layar atau pemberitahuan', 'Pengingat duduk dan berdiri', 'Dukungan AirPods', 'Postur langsung dan ringkasan hari ini']],
   paid: ['Pro', 'US$7,99 sekali bayar', [['Tampak samping iPhone', 'Lihat diri Anda dari samping saat bekerja.'], ['Jeda peregangan', 'Layar penuh, dengan panduan suara.'], ['Foto postur', 'Bandingkan, atau simpan laporan PDF.'], ['Statistik postur', '1, 7, atau 30 hari, dan penyebab postur bergeser.']]],
@@ -37,10 +37,11 @@ export default {
     ['Pengembalian dana', 'Pengembalian dana ditangani Apple di [[R]].'],
     ['Masih bermasalah?', '[[I|Buka issue di GitHub]]. Issue bersifat publik, jadi jangan cantumkan data pribadi.'],
   ]],
-  policy: ['Kebijakan privasi', 'Apa yang dilakukan Evenback dengan data kamera dan gerakan.', 'Berlaku mulai 1 Januari 2027', 'Evenback tidak mengumpulkan data apa pun. Tidak ada akun, iklan, analitik, atau pelacak, dan pengembang tidak menerima apa pun tentang Anda atau cara Anda memakai aplikasi.', [
+  policy: ['Kebijakan privasi', 'Apa yang dilakukan Evenback dengan data kamera dan gerakan.', 'Berlaku mulai 2 Januari 2027', 'Evenback tidak mengumpulkan data apa pun. Tidak ada akun, iklan, analitik, atau pelacak, dan pengembang tidak menerima apa pun tentang Anda atau cara Anda memakai aplikasi.', [
     ['Kamera', 'Video dari Mac, dan dari iPhone jika Anda mengaktifkan tampak samping, dianalisis di memori Mac Anda dengan teknologi Vision dari Apple. Bingkai langsung dibuang setelahnya. Foto dan video tidak pernah disimpan atau diunggah.'],
     ['AirPods', 'Jika Anda mengizinkan, gerakan kepala dari AirPods yang didukung dipakai di Mac untuk menilai sudut kepala Anda. Data gerakan mentah tidak disimpan.'],
-    ['Yang disimpan di Mac Anda', 'Pengaturan, nilai kalibrasi, hasil ukur foto postur seperti sudut, dan total waktu beberapa hari terakhir. Semuanya angka, bukan gambar, dan tetap di penyimpanan aplikasi. Menghapus data aplikasi akan menghapusnya. Laporan PDF hanya disimpan di tempat yang Anda pilih.'],
+    ['Yang disimpan di Mac Anda', 'Pengaturan, nilai kalibrasi, hasil ukur foto postur seperti sudut, dan statistik postur harian: waktu tegak dan bergeser, jenis masalah, pengingat, jeda, dan peregangan. Tidak ada gambar di dalamnya. Semuanya disimpan di penyimpanan aplikasi, dan menghapus data aplikasi akan menghapusnya dari Mac ini. Laporan PDF hanya disimpan di tempat yang Anda pilih.'],
+    ['Sinkronisasi iCloud', 'Jika Anda memakai iCloud, statistik postur dan nama Mac ini juga disimpan di penyimpanan iCloud pribadi Anda, agar statistik dari semua Mac Anda bisa dilihat bersama. Pengembang tidak dapat melihatnya. Apple menangani data iCloud sesuai kebijakan privasinya sendiri. Sinkronisasi aktif secara default. Anda bisa menonaktifkannya di Pengaturan, Umum; statistik yang sudah ada di iCloud tetap disimpan. Untuk menghapusnya, pilih “Hapus semua statistik” di tempat yang sama saat sinkronisasi aktif. Statistik akan dihapus dari Mac ini, iCloud, dan Mac lain yang disinkronkan. Menghapus aplikasi saja tidak menghapus salinan di iCloud.'],
     ['Panggilan dan perekaman', 'Agar tidak mengganggu, Evenback memeriksa di Mac Anda apakah ada aplikasi yang sedang dalam panggilan, merekam, atau memutar video layar penuh. Ini tidak dicatat.'],
     ['Pembelian', 'Evenback Pro dijual oleh Apple melalui App Store. Apple menangani pembayaran sesuai kebijakan privasinya sendiri. Aplikasi hanya tahu apakah Pro sudah terbuka.'],
     ['Situs web ini dan dukungan', 'Situs ini dihosting oleh GitHub Pages, dan permintaan dukungan melalui GitHub Issues yang bersifat publik. Kebijakan privasi GitHub berlaku untuk keduanya.'],

@@ -23,7 +23,7 @@ export default {
   history: ['Hôm nay và 30 ngày gần nhất', 'Thời gian ngồi thẳng hôm nay luôn có trên thanh menu. Pro hiển thị 1, 7 hoặc 30 ngày và điều làm lệch tư thế nhiều nhất.'],
   altStats: 'Evenback Pro hiển thị thời gian ngồi thẳng trong bảy ngày và điều làm lệch tư thế', altMenu: 'Menu Evenback hiển thị thời gian ngồi thẳng hôm nay',
   privacy: ['Video không bao giờ rời khỏi máy Mac', 'Đọc chính sách quyền riêng tư'],
-  kept: ['Lưu trên máy Mac của bạn', ['Cài đặt và giá trị hiệu chỉnh', 'Góc trong ảnh chụp tư thế', 'Tổng thời gian những ngày gần đây']],
+  kept: ['Lưu trên máy Mac của bạn', ['Cài đặt và giá trị hiệu chỉnh', 'Góc trong ảnh chụp tư thế', 'Thống kê tư thế, và cả trong iCloud của riêng bạn nếu đồng bộ']],
   never: ['Không bao giờ lưu', ['Ảnh và video', 'Dữ liệu chuyển động thô của AirPods', 'Cuộc gọi hay bản ghi nào đang chạy']],
   free: ['Miễn phí', ['Kiểm tra tư thế bằng camera của Mac', 'Làm mờ màn hình hoặc thông báo', 'Nhắc khi ngồi lâu, đứng lâu', 'Hỗ trợ AirPods', 'Tư thế trực tiếp và tổng kết hôm nay']],
   paid: ['Pro', '7,99 USD, trả một lần', [['iPhone nhìn bên hông', 'Thấy mình từ bên hông khi làm việc.'], ['Nghỉ giãn cơ', 'Toàn màn hình, có giọng nói hướng dẫn.'], ['Ảnh chụp tư thế', 'So sánh theo thời gian hoặc lưu báo cáo PDF.'], ['Thống kê tư thế', '1, 7 hoặc 30 ngày, và điều làm lệch tư thế.']]],
@@ -37,10 +37,11 @@ export default {
     ['Hoàn tiền', 'Apple xử lý hoàn tiền tại [[R]].'],
     ['Vẫn chưa được?', '[[I|Mở một issue trên GitHub]]. Issue là công khai, vì vậy đừng ghi thông tin cá nhân.'],
   ]],
-  policy: ['Chính sách quyền riêng tư', 'Evenback làm gì với dữ liệu camera và chuyển động.', 'Có hiệu lực từ ngày 1 tháng 1 năm 2027', 'Evenback không thu thập bất kỳ dữ liệu nào. Không có tài khoản, quảng cáo, phân tích hay trình theo dõi, và nhà phát triển không nhận được thông tin gì về bạn hay cách bạn dùng ứng dụng.', [
+  policy: ['Chính sách quyền riêng tư', 'Evenback làm gì với dữ liệu camera và chuyển động.', 'Có hiệu lực từ ngày 2 tháng 1 năm 2027', 'Evenback không thu thập bất kỳ dữ liệu nào. Không có tài khoản, quảng cáo, phân tích hay trình theo dõi, và nhà phát triển không nhận được thông tin gì về bạn hay cách bạn dùng ứng dụng.', [
     ['Camera', 'Video từ máy Mac, và từ iPhone nếu bạn bật góc nhìn bên hông, được phân tích trong bộ nhớ của máy Mac bằng công nghệ Vision của Apple. Khung hình bị bỏ ngay sau đó. Ảnh và video không bao giờ được lưu hay tải lên.'],
     ['AirPods', 'Nếu bạn cho phép, chuyển động đầu từ AirPods được hỗ trợ sẽ được dùng trên máy Mac để xác định góc đầu. Dữ liệu chuyển động gốc không được lưu.'],
-    ['Những gì được lưu trên máy Mac', 'Cài đặt, giá trị hiệu chỉnh, số đo từ ảnh chụp tư thế như góc, và tổng thời gian của những ngày gần đây. Đây là các con số, không phải hình ảnh, và chỉ nằm trong vùng lưu trữ của ứng dụng. Xóa dữ liệu ứng dụng là xóa hết. Báo cáo PDF chỉ được lưu ở nơi bạn chọn.'],
+    ['Những gì được lưu trên máy Mac', 'Cài đặt, giá trị hiệu chỉnh, số đo từ ảnh chụp tư thế như góc, và thống kê tư thế hằng ngày: thời gian ngồi thẳng và lệch tư thế, kiểu lệch, lời nhắc, lần nghỉ và bài giãn cơ. Không có hình ảnh nào. Tất cả nằm trong vùng lưu trữ của ứng dụng, và xóa dữ liệu ứng dụng sẽ xóa chúng khỏi máy Mac này. Báo cáo PDF chỉ được lưu ở nơi bạn chọn.'],
+    ['Đồng bộ iCloud', 'Nếu bạn dùng iCloud, thống kê tư thế và tên của máy Mac này cũng được lưu trong kho iCloud riêng của bạn, để bạn xem chung thống kê từ các máy Mac của mình. Nhà phát triển không xem được. Apple xử lý dữ liệu iCloud theo chính sách quyền riêng tư của Apple. Đồng bộ được bật sẵn. Bạn có thể tắt trong Cài đặt, mục Cài đặt chung; thống kê đã có trong iCloud vẫn được giữ lại. Để xóa, hãy chọn “Xóa mọi thống kê” ở cùng chỗ đó khi đồng bộ đang bật. Thống kê sẽ bị xóa khỏi máy Mac này, iCloud và các máy Mac khác đang đồng bộ. Chỉ xóa ứng dụng thì bản sao trong iCloud vẫn còn.'],
     ['Cuộc gọi và ghi hình', 'Để không làm phiền bạn, Evenback kiểm tra trên máy Mac xem có ứng dụng nào đang gọi, đang ghi hay phát video toàn màn hình không. Thông tin này không được ghi lại.'],
     ['Mua hàng', 'Evenback Pro do Apple bán qua App Store. Apple xử lý thanh toán theo chính sách quyền riêng tư của họ. Ứng dụng chỉ biết Pro đã được mở khóa hay chưa.'],
     ['Trang web này và hỗ trợ', 'Trang web được lưu trữ trên GitHub Pages, còn yêu cầu hỗ trợ được gửi qua GitHub Issues và hiển thị công khai. Chính sách quyền riêng tư của GitHub áp dụng cho cả hai.'],
