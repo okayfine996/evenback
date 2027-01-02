@@ -13,7 +13,7 @@ out vec4 outColor;
 uniform vec2 uRes, uShift;
 uniform vec3 uRo, uRight, uUp, uFwd;
 uniform vec3 uPelvis, uMid, uChest, uHead, uShoulder, uElbow, uHand, uHip, uKnee, uFoot;
-uniform float uBend, uDesk, uPhone, uBuds, uXray, uDim, uStool, uTime;
+uniform float uBend, uDesk, uPhone, uBuds, uDim, uStool, uTime;
 uniform sampler2D uScreen;
 
 const float F = ${FOCAL.toFixed(2)};
@@ -118,8 +118,8 @@ vec3 studio(vec3 d, float rough){
 vec3 backdrop(vec2 uv){
   vec2 g = uv - uShift*vec2(1., .6) - vec2(0., .12);
   float glow = exp(-dot(g*vec2(.62, .8), g*vec2(.62, .8))*1.35);
-  vec3 c = mix(vec3(.0015, .012, .170), vec3(.012, .125, .86), glow);
-  vec3 night = mix(vec3(.0012, .0035, .030), vec3(.004, .020, .135), glow);
+  vec3 c = mix(vec3(.0045, .052, .47), vec3(.008, .088, .66), glow);
+  vec3 night = vec3(.0018, .010, .100);
   c = mix(c, night, uDim);
   float l = dot(c, vec3(.25, .55, .2));
   return mix(c, vec3(l*.55, l*.95, l*1.9)*.62, uBend*.62);
@@ -163,11 +163,6 @@ vec3 shade(vec3 p, vec3 rd, float m, vec3 back, float n0){
   if (uDesk > .01) { vec3 l = vec3(1.02, 1.2, 0.) - p; col += alb*vec3(.55, .72, 1.)*sat(dot(n, normalize(l)))/(1. + dot(l, l)*5.)*uDesk*.55; }
   col += studio(reflect(rd, n), rough)*(.048 + gloss*fr)*mix(.2, 1., occ)*mix(.35, 1., sh)*1.1;
   col *= mix(1., .55, uDim);
-  if ((m == 1. || m == 5.) && uXray > .001) {
-    float rim = pow(1. - nv, 2.4);
-    vec3 glass = back + vec3(.10, .32, 1.)*rim*.85 + studio(reflect(rd, n), .04)*fr*.30 + back*.35;
-    col = mix(col, glass, uXray);
-  }
   return col;
 }
 
@@ -191,13 +186,13 @@ void main(){
       vec3 key = normalize(vec3(.55, .78, -.52));
       float sh = shadow(p + vec3(0., .003, 0.), key, .24), o = ao(p, vec3(0., 1., 0.));
       float k = mix(1., mix(.34, 1., sh)*mix(.45, 1., o), near);
-      vec3 lit = back*(1. + .55*near*near);
-      col = lit*mix(k, 1., uXray*.75);
+      vec3 lit = back*(1. + .18*near*near);
+      col = lit*k;
       // Polished floor: a faint, fading reflection.
       vec3 rr = normalize(reflect(rd, vec3(0., 1., 0.)) + (vec3(n0, hash(gl_FragCoord.yx + 7.), hash(gl_FragCoord.xy + 31.)) - .5)*vec3(.16, .04, .16)); float t = .02; bool hit = false;
       if (r < 1.5) {
         for (int i = 0; i < 30; i++) { float h = map(p + rr*t).x; if (h < .004) { hit = true; break; } t += h; if (t > 1.1) break; }
-        if (hit) col += vec3(.10, .17, .38)*(1. - uXray)*exp(-t*6.5)*.95*(.3 + pow(1. - sat(rr.y), 3.))*mix(1., .4, uDim);
+        if (hit) col += vec3(.10, .17, .38)*exp(-t*6.5)*.95*(.3 + pow(1. - sat(rr.y), 3.))*mix(1., .4, uDim);
       }
     }
   }
@@ -228,14 +223,23 @@ function screenTexture(copy) {
   sky.addColorStop(0, '#7cc4ff'); sky.addColorStop(.55, '#2f7bf6'); sky.addColorStop(1, '#0b3ecb');
   g.fillStyle = sky; g.fillRect(0, 0, 2048, 1220);
   g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(0, 0, 2048, 46);
-  const font = (w, s) => `${w} ${s}px -apple-system, "PingFang SC", system-ui, sans-serif`;
+  const font = (w, s) => `${w} ${s}px -apple-system, system-ui, sans-serif`;
   g.shadowColor = 'rgba(0,20,90,.45)'; g.shadowBlur = 70; g.shadowOffsetY = 30;
   g.fillStyle = '#fff'; g.beginPath(); g.roundRect(330, 130, 1390, 1180, 30); g.fill();
   g.shadowColor = 'transparent';
   ['#ff5f57', '#febc2e', '#28c840'].forEach((f, i) => { g.fillStyle = f; g.beginPath(); g.arc(384 + i * 42, 184, 13, 0, 7); g.fill(); });
   g.fillStyle = '#10204a'; g.font = font(700, 84); g.fillText(copy[0], 440, 350);
   g.fillStyle = '#3b4868'; g.font = font(400, 45);
-  copy.slice(1).forEach((l, i) => g.fillText(l, 440, 460 + i * 80));
+  // Wrap to the page: by word, or by character where words have no spaces.
+  let y = 460; const cjk = /^(ja|zh)/.test(document.documentElement.lang);
+  for (const l of copy.slice(1)) {
+    let line = '';
+    for (const w of cjk ? l : l.split(/(?<= )/)) {
+      if (g.measureText(line + w).width > 1180 && !/[，。、：？]/.test(w)) { g.fillText(line, 440, y); y += 74; line = ''; }
+      line += w;
+    }
+    g.fillText(line, 440, y); y += l ? 74 : 40;
+  }
   return c;
 }
 
@@ -305,7 +309,7 @@ export function createScene(canvas, screenCopy) {
       gl.uniform2f(u('uRes'), canvas.width, canvas.height); gl.uniform2f(u('uShift'), s.sx, s.sy);
       gl.uniform3fv(u('uRo'), ro); gl.uniform3fv(u('uRight'), right); gl.uniform3fv(u('uUp'), upv); gl.uniform3fv(u('uFwd'), fwd);
       for (const k in joints) gl.uniform3fv(u('u' + k[0].toUpperCase() + k.slice(1)), joints[k]);
-      for (const k of ['bend', 'desk', 'phone', 'buds', 'xray', 'dim', 'stool']) gl.uniform1f(u('u' + k[0].toUpperCase() + k.slice(1)), s[k]);
+      for (const k of ['bend', 'desk', 'phone', 'buds', 'dim', 'stool']) gl.uniform1f(u('u' + k[0].toUpperCase() + k.slice(1)), s[k]);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
     /** World point to CSS pixels inside the canvas. */

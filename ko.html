@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Evenback: Mac용 자세 알림</title>
+<meta name="description" content="Evenback은 Mac 메뉴 막대에서 쓰는 자세 알림입니다. 바른 자세로 한 번 보정해 두면, 그 자세로 돌아올 때 화면이 다시 선명해집니다. 영상은 Mac을 벗어나지 않습니다.">
+<meta name="theme-color" content="#0a2fb5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Evenback: Mac용 자세 알림">
+<meta property="og:description" content="Evenback은 Mac 메뉴 막대에서 쓰는 자세 알림입니다. 바른 자세로 한 번 보정해 두면, 그 자세로 돌아올 때 화면이 다시 선명해집니다. 영상은 Mac을 벗어나지 않습니다.">
+<meta property="og:url" content="https://okayfine996.github.io/evenback/ko.html">
+<meta property="og:image" content="https://okayfine996.github.io/evenback/img/og-ko.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://okayfine996.github.io/evenback/ko.html">
+<link rel="alternate" hreflang="de" href="https://okayfine996.github.io/evenback/de.html">
+<link rel="alternate" hreflang="en" href="https://okayfine996.github.io/evenback/">
+<link rel="alternate" hreflang="es" href="https://okayfine996.github.io/evenback/es.html">
+<link rel="alternate" hreflang="fr" href="https://okayfine996.github.io/evenback/fr.html">
+<link rel="alternate" hreflang="id" href="https://okayfine996.github.io/evenback/id.html">
+<link rel="alternate" hreflang="it" href="https://okayfine996.github.io/evenback/it.html">
+<link rel="alternate" hreflang="nl" href="https://okayfine996.github.io/evenback/nl.html">
+<link rel="alternate" hreflang="pl" href="https://okayfine996.github.io/evenback/pl.html">
+<link rel="alternate" hreflang="pt-BR" href="https://okayfine996.github.io/evenback/pt-BR.html">
+<link rel="alternate" hreflang="vi" href="https://okayfine996.github.io/evenback/vi.html">
+<link rel="alternate" hreflang="tr" href="https://okayfine996.github.io/evenback/tr.html">
+<link rel="alternate" hreflang="ru" href="https://okayfine996.github.io/evenback/ru.html">
+<link rel="alternate" hreflang="ko" href="https://okayfine996.github.io/evenback/ko.html">
+<link rel="alternate" hreflang="ja" href="https://okayfine996.github.io/evenback/ja.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://okayfine996.github.io/evenback/zh.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://okayfine996.github.io/evenback/zh-Hant.html">
+<link rel="alternate" hreflang="x-default" href="https://okayfine996.github.io/evenback/">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="preload" href="assets/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="assets/scene.js">
+<script type="application/json" id="screen-copy">["목요일 메모","초안이 거의 끝났다. 보내기 전에 세 가지가 남았다.","","도입부 줄이기. 본론까지 너무 오래 걸린다.","2부의 숫자를 새 보고서와 대조하기.","사진을 써도 되는지 미나에게 물어보기.","","점심 전에 끝나면 오후에 함께 읽어 보고 5시 전에 보낸다."]</script>
+<script type="module" src="assets/site.js"></script>
+</head>
+<body>
+<div class="stage" aria-hidden="true"><canvas id="scene"></canvas><canvas id="lines"></canvas></div>
+<nav class="nav">
+  <a class="mark" href="ko.html"><img src="img/icon.png" alt="" width="34" height="34">Evenback</a>
+  <a class="opt" href="#how">작동 방식</a>
+  <a class="opt" href="#pricing">가격</a>
+  <a class="opt" href="ko-privacy.html">개인정보</a>
+  <a class="opt" href="ko-support.html">지원</a>
+  <details class="langs"><summary aria-label="언어: 한국어">한국어</summary><ul><li><a href="de.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="index.html" lang="en" hreflang="en">English</a></li><li><a href="es.html" lang="es" hreflang="es">Español</a></li><li><a href="fr.html" lang="fr" hreflang="fr">Français</a></li><li><a href="id.html" lang="id" hreflang="id">Indonesia</a></li><li><a href="it.html" lang="it" hreflang="it">Italiano</a></li><li><a href="nl.html" lang="nl" hreflang="nl">Nederlands</a></li><li><a href="pl.html" lang="pl" hreflang="pl">Polski</a></li><li><a href="pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="vi.html" lang="vi" hreflang="vi">Tiếng Việt</a></li><li><a href="tr.html" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="ru.html" lang="ru" hreflang="ru">Русский</a></li><li><a href="ko.html" lang="ko" hreflang="ko" aria-current="true">한국어</a></li><li><a href="ja.html" lang="ja" hreflang="ja">日本語</a></li><li><a href="zh.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="zh-Hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li></ul></details>
+</nav>
+<main>
+  <section class="hero" data-stop="hero">
+    <h1 class="softens">자세가 흐트러지면 화면이 흐려집니다</h1>
+    <p class="lede softens">Evenback은 Mac 메뉴 막대에서 쓰는 자세 알림입니다. 바른 자세로 한 번 보정해 두면, 그 자세로 돌아올 때 화면이 다시 선명해집니다.</p>
+    <div class="acts"><span class="btn btn-solid">Mac App Store 출시 예정</span><button class="btn btn-hold" type="button" data-hold data-release="놓으면 바르게"><span>길게 눌러 구부정하게</span></button></div>
+  </section>
+
+  <section class="chapter from-right" id="how" data-stop="sharp soft clear" aria-label="화면이 흐려지는 방식">
+    <div class="pin"><div class="steps">
+      <div data-step class="is-on"><h3>작은 움직임에는 반응하지 않습니다</h3><p>의자에서 조금 움직이거나 주위를 둘러봐도 화면은 그대로입니다.</p></div>
+      <div data-step><h3>앞으로 숙이면 흐려집니다</h3><p>처음에는 살짝 흐려지고, 더 숙일수록 진해집니다.</p></div>
+      <div data-step><h3>바로 앉으면 돌아옵니다</h3><p>닫아야 할 창이 없습니다. 흐림이 싫다면 설정에서 알림만 받도록 바꿀 수 있습니다.</p></div>
+    </div></div>
+  </section>
+
+  <section class="learn" data-stop="learn">
+    <div class="pin">
+      <div><h2>자세 보정</h2><p class="lede">편하게 앉아 3초간 가만히 있다가 화면의 네 모서리를 차례로 보세요. 그것이 내 기준이 되며, 디스플레이마다 따로 정할 수 있습니다.</p></div>
+      <i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i>
+    </div>
+  </section>
+
+  <section class="chapter senses" data-stop="camera airpods iphone" aria-label="Evenback이 살펴보는 것">
+    <div class="pin"><div class="steps">
+      <div data-step class="is-on"><h3>Mac 카메라</h3><p>화면과 얼마나 가까운지, 고개가 기울었는지, 어깨가 수평인지 봅니다.</p></div>
+      <div data-step><h3>AirPods</h3><p>지원되는 AirPods를 착용하면 고개를 얼마나 숙였는지 잴 수 있습니다.</p></div>
+      <div data-step><h3>iPhone 측면 보기</h3><p>옆에 세워 두면 거북목이나 구부정한 등을 알아챕니다. <span class="pro">Pro에 포함됩니다.</span></p></div>
+    </div></div>
+  </section>
+
+  <section class="breaks" data-stop="breaks">
+    <div>
+      <h2>앉기와 서기 알림</h2>
+      <p class="lede">앉기와 서기는 제한 시간이 따로 있으며, 기본값은 45분과 30분입니다. 통화, 화면 기록, 전체 화면 비디오 중에는 방해하지 않습니다.</p>
+      <div class="nudge" data-state="sitting">
+        <div aria-live="polite">
+          <div data-when="sitting"><strong>45분 동안 앉아 있었습니다</strong><p>일어나서 2분 동안 움직이세요.</p></div>
+          <div data-when="standing" hidden><strong>서 있습니다</strong><p>다음 알림은 30분 뒤에 옵니다.</p></div>
+          <div data-when="stretch" hidden><strong>두 팔 위로 뻗기</strong><p>위로 뻗어 잠시 멈췄다가 천천히 내리세요.</p></div>
+        </div>
+        <div class="row">
+          <button type="button" data-choose="sitting" data-when="standing stretch" hidden>앉아 있어요</button>
+          <button type="button" data-choose="standing" data-when="sitting stretch">서 있어요</button>
+          <button type="button" class="go" data-choose="stretch" data-when="sitting standing">스트레칭</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="history" data-stop="history">
+    <div><h2>오늘과 지난 7일</h2><p class="lede">오늘 바른 자세로 있었던 시간은 늘 메뉴 막대에 있습니다. Pro에서는 지난 7일을 시간대별로 볼 수 있습니다.</p></div>
+    <div class="shots">
+      <img src="img/ko-stats.png" width="1200" height="1240" loading="lazy" alt="최근 7일의 바른 자세 시간을 보여 주는 Evenback Pro">
+      <img src="img/ko-menu.png" width="640" height="1048" loading="lazy" alt="오늘의 바른 자세 시간을 보여 주는 Evenback 메뉴">
+    </div>
+  </section>
+
+  <section class="privacy" data-stop="privacy">
+    <h2>영상은 Mac을 벗어나지 않습니다</h2>
+    <div class="ledger">
+      <div><h3>저장하지 않는 것</h3><ul><li>사진과 비디오</li><li>AirPods의 원본 움직임 데이터</li><li>통화나 기록 내역</li></ul></div>
+      <div><h3>Mac에 저장하는 것</h3><ul><li>설정과 보정 값</li><li>자세 스냅샷의 각도</li><li>최근 며칠의 시간 합계</li></ul></div>
+    </div>
+    <p><a href="ko-privacy.html">개인정보 처리방침 읽기</a></p>
+  </section>
+
+  <section class="price" id="pricing" data-stop="pricing">
+    <h2>가격</h2>
+    <div class="plans">
+      <div class="free"><h3>무료</h3><ul><li>Mac 카메라로 자세 확인</li><li>화면 흐림 또는 알림만</li><li>앉기와 서기 알림</li><li>AirPods 지원</li><li>실시간 자세와 오늘 요약</li></ul></div>
+      <div class="paid"><h3>Pro <small>$7.99 한 번 결제</small></h3><ul><li><b>iPhone 측면 보기</b>일하면서 옆모습을 확인하세요.</li><li><b>스트레칭 휴식</b>전체 화면에서 음성 안내를 따라 하세요.</li><li><b>자세 스냅샷</b>변화를 비교하거나 PDF 보고서로 저장하세요.</li><li><b>7일 통계</b>요일별, 시간대별로 봅니다.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="close" data-stop="close">
+    <div>
+      <h2>Evenback</h2>
+      <p class="lede">macOS 14 이상이 필요합니다.</p>
+      <div class="acts"><span class="btn btn-solid">Mac App Store 출시 예정</span></div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><p>Evenback은 자세 알림 앱입니다. 의료 기기가 아니며 질환을 진단하거나 치료하지 않습니다.</p><a href="ko-support.html">지원</a><a href="ko-privacy.html">개인정보</a></footer>
+</body>
+</html>

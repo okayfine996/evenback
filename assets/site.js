@@ -1,4 +1,5 @@
 import { createScene, pose } from './scene.js';
+import './langs.js';
 
 const PI = Math.PI;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -10,8 +11,8 @@ const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 
 // sx/sy place the figure on screen; m holds the phone-sized overrides.
 const base = {
   yaw: 2.7, pitch: .10, dist: 3.5, tx: 0, ty: 0, sx: .8, sy: -.05,
-  bend: 0, stand: 0, reach: 0, desk: 0, phone: 0, buds: 0, xray: 0, dim: 0, stool: 1,
-  front: 0, side: 0, skel: 0,
+  bend: 0, stand: 0, reach: 0, desk: 0, phone: 0, buds: 0, dim: 0, stool: 1,
+  front: 0, side: 0,
 };
 const stops = {
   hero:     { yaw: 2.62, sx: .78, m: { sy: .42, dist: 6.0 } },
@@ -24,9 +25,9 @@ const stops = {
   iphone:   { yaw: 2.86, pitch: .07, dist: 3.5, tx: -.16, ty: .02, sx: .62, phone: 1, side: 1, bend: .55, m: { dist: 5.2, sy: .36 } },
   breaks:   { yaw: 2.45, pitch: .07, dist: 4.1, ty: .18, sx: -.66, m: { dist: 8.0, sy: .60 } },
   history:  { yaw: 2.2, pitch: .07, dist: 4.1, sx: -2.9, stool: 1, dim: .35 },
-  privacy:  { yaw: 2.35, pitch: .05, dist: 3.0, ty: .06, sx: .70, xray: 1, skel: 1, dim: 1, m: { dist: 5.2, sy: .38 } },
-  pricing:  { yaw: 2.0, pitch: .05, dist: 3.6, sx: 3.0, dim: .55 },
-  close:    { yaw: 2.2, pitch: .04, dist: 4.7, tx: .0, ty: .30, sx: .78, sy: .02, stand: 1, reach: 1, stool: 0, m: { dist: 6.0, sy: .30 } },
+  privacy:  { yaw: 2.2, pitch: .07, dist: 4.1, sx: -2.9, dim: .35 },
+  pricing:  { yaw: 2.0, pitch: .05, dist: 4.1, sx: -2.9, dim: .35 },
+  close:    { yaw: 2.2, pitch: .04, dist: 4.7, tx: .0, ty: .30, sx: -.74, sy: .02, stand: 1, reach: 1, stool: 0, m: { dist: 6.0, sy: .30 } },
 };
 
 const canvas = $('#scene'), overlay = $('#lines'), copyEl = $('#screen-copy');
@@ -34,23 +35,46 @@ const scene = createScene(canvas, JSON.parse(copyEl.textContent));
 if (!scene) document.documentElement.classList.add('no-gl');
 
 /* Anchors: where on the page each stop is fully reached. */
-let anchors = [], vh = innerHeight, narrow = false;
+let anchors = [], vh = innerHeight, narrow = false, seen = '', dirty = true;
+const phone = matchMedia('(max-width: 819px) and (max-aspect-ratio: 11/10)');
+// Safari can report the old size when a phone turns or a tab opens in the
+// background, so the frame loop compares sizes instead of trusting the event.
+const size = () => `${phone.matches} ${innerWidth} ${innerHeight} ${canvas.clientWidth} ${canvas.clientHeight} ${document.documentElement.scrollHeight}`;
 const marks = $$('[data-stop]');
 function measure() {
-  vh = innerHeight; narrow = innerWidth < 820;
+  vh = innerHeight; narrow = phone.matches; seen = size(); dirty = true;
   const max = document.documentElement.scrollHeight - vh;
   anchors = [];
   for (const el of marks) {
     const r = el.getBoundingClientRect(), top = r.top + scrollY, names = el.dataset.stop.split(' ');
     names.forEach((name, i) => {
       const y = names.length > 1 ? top + (r.height - vh) * (i / (names.length - 1)) : top + (r.height - vh) / 2;
-      anchors.push({ name, y: clamp(y, 0, max), el, i });
+      anchors.push({ name, y: name === 'close' ? max : clamp(y, 0, max), el, i });
     });
   }
+  fit();
   const g = overlay.getContext('2d'), d = Math.min(devicePixelRatio, 2);
-  overlay.width = innerWidth * d; overlay.height = canvas.clientHeight * d; g.setTransform(d, 0, 0, d, 0, 0);
+  const w = Math.round(canvas.clientWidth * d), h = Math.round(canvas.clientHeight * d);
+  if (overlay.width !== w || overlay.height !== h) { overlay.width = w; overlay.height = h; g.setTransform(d, 0, 0, d, 0, 0); }
 }
-const resolve = name => { const { m, ...s } = stops[name]; return { ...base, ...s, ...(narrow ? { sx: 0, ...(s.sx > 2 || s.sx < -2 ? { sx: s.sx } : {}), ...m } : {}) }; };
+// On phones the copy sits under the figure, and its height depends on the
+// language. Size the figure to the space that is left above the heading.
+// [figure height, height once it stands up or reaches], in units of stage / distance.
+const fits = { hero: [2.75, 2.75], breaks: [2.85, 3.7], close: [4.6, 4.6] };
+let fitted = {};
+function fit() {
+  const H = canvas.clientHeight;
+  // Here the copy is on top: lower the figure until its head clears the text.
+  const below = $('.learn .lede').getBoundingClientRect().bottom - $('.learn .pin').getBoundingClientRect().top + 16;
+  fitted = { learn: { sy: (narrow ? stops.learn.m : stops.learn).sy - 2 * Math.max(below / H - .41, 0) } };
+  if (!narrow) { if (H < 520) fitted.hero = { sx: 1.3 }; return; }
+  for (const { name, y, el } of anchors) if (fits[name]) {
+    const [now, tallest] = fits[name], top = $('.nav').offsetHeight + 8, bottom = el.querySelector('h1,h2').getBoundingClientRect().top + scrollY - y - 6, room = Math.max(bottom - top, 90);
+    const dist = Math.max(Math.min(tallest * H / room, 14), now * H / room, stops[name].m.dist), mid = bottom - now * H / dist / 2;
+    fitted[name] = { dist, sy: 1 - 2 * mid / H + (stops[name].ty || 0) * 4.4 / dist };
+  }
+}
+const resolve = name => { const { m, ...s } = stops[name]; return { ...base, ...s, ...(narrow ? { sx: 0, ...(s.sx > 2 || s.sx < -2 ? { sx: s.sx } : {}), ...m } : {}), ...fitted[name] }; };
 
 function at(y) {
   let i = 0; while (i < anchors.length - 2 && y > anchors[i + 1].y) i++;
@@ -64,6 +88,7 @@ function at(y) {
 
 /* Things people can do to the figure. */
 let held = !reduced.matches && scrollY < 40, choice = null, chosenAt = 0;
+const nav = $('.nav'), plain = [$('.history'), $('.price')];
 const hero = $('.hero'), learn = $('.learn'), corners = $$('.corner');
 if (held) setTimeout(() => { held = false; }, 900);
 for (const b of $$('[data-hold]')) {
@@ -89,7 +114,7 @@ for (const b of $$('[data-choose]', card)) b.addEventListener('click', () => {
 function drawLines(s, j) {
   const g = overlay.getContext('2d');
   g.clearRect(0, 0, innerWidth, overlay.clientHeight);
-  if (Math.max(s.front, s.side, s.skel) < .01) return;
+  if (Math.max(s.front, s.side) < .01) return;
   const P = p => scene.project(p), flip = p => [p[0], p[1], -p[2]];
   const signal = `rgb(${[255, 255, 255].map((v, i) => Math.round(v + ([255, 149, 46][i] - v) * smooth(.25, .6, s.bend))).join()})`;
   const line = (pts, w = 1.5, dash = []) => { g.setLineDash(dash); g.lineWidth = w; g.beginPath(); pts.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](...p)); g.stroke(); g.setLineDash([]); };
@@ -112,16 +137,6 @@ function drawLines(s, j) {
     g.strokeStyle = g.fillStyle = smooth(.25, .6, s.bend) > .5 ? '#ff7a1a' : '#0a46e6';
     line([hip, sh, ear], 3); [hip, sh, ear].forEach(p => dotAt(p, 6));
   }
-  if (s.skel > .01) {
-    g.globalAlpha = s.skel; g.strokeStyle = 'rgba(150,195,255,.9)'; g.fillStyle = '#fff';
-    for (const m of [p => p, flip]) {
-      line([P(j.chest), P(m(j.shoulder)), P(m(j.elbow)), P(m(j.hand))]);
-      line([P(j.pelvis), P(m(j.hip)), P(m(j.knee)), P(m(j.foot))]);
-      for (const k of ['shoulder', 'elbow', 'hand', 'hip', 'knee', 'foot']) dotAt(P(m(j[k])), 3.5);
-    }
-    line([P(j.pelvis), P(j.mid), P(j.chest), P(j.head)]);
-    for (const k of ['pelvis', 'mid', 'chest', 'head']) dotAt(P(j[k]), 3.5);
-  }
   g.globalAlpha = 1;
 }
 
@@ -130,6 +145,7 @@ let cur = null, last = 0, near = null, quality = Math.min(devicePixelRatio || 1,
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min((now - last) / 1000, .1), raw = now - last; last = now; tick++;
+  if (tick % 6 === 0 && size() !== seen) measure();
   const { out: want, near: n } = at(scrollY);
   if (held) want.bend = Math.max(want.bend, 1);
   if (n.name === 'breaks') {
@@ -157,10 +173,14 @@ function frame(now) {
   const r = learn.getBoundingClientRect(), run = -r.top / Math.max(r.height - vh, 1);
   corners.forEach((c, i) => c.classList.toggle('is-lit', run > .12 + i * .17));
 
+  // Past the figure, text and screenshots scroll under the menu, so it gets a solid ground.
+  nav.classList.toggle('is-solid', plain[0].getBoundingClientRect().top < 0 && plain[1].getBoundingClientRect().bottom > nav.offsetHeight);
+
   if (!scene) return;
   const hidden = Math.abs(cur.sx) > 2.6;
   // Nothing but breathing: half the frames are enough. Off screen: none.
-  if (moving < .0004 && (hidden || tick % 2)) return;
+  if (!dirty && moving < .0004 && (hidden || tick % 2)) return;
+  dirty = false;
   const breath = reduced.matches ? 0 : Math.sin(now / 1900) * .0045;
   const joints = pose({ ...cur, breath });
   scene.resize(quality);
@@ -176,5 +196,5 @@ function frame(now) {
 }
 
 measure();
-addEventListener('resize', measure); addEventListener('load', measure); document.fonts?.ready.then(measure);
+addEventListener('resize', measure); phone.addEventListener('change', measure); addEventListener('load', measure); document.fonts?.ready.then(measure);
 requestAnimationFrame(t => { last = t; frame(t); });
